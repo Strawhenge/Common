@@ -5,7 +5,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "4c21ab65066a0959a73eb9997db1958742dabfa3"
+      "hash": "978bd38f5903f33bc57f64e13bcaa600f8ad25e8"
     },
     "com.unity.collab-proxy": {
       "version": "1.17.7",
@@ -24,7 +24,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.ide.rider": {
-      "version": "3.0.38",
+      "version": "3.0.40",
       "depth": 0,
       "source": "registry",
       "dependencies": {
