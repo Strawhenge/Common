@@ -1,4 +1,4 @@
-using Strawhenge.Common.Ranges;
+using Strawhenge.Common.Unity.Serialization;
 using UnityEngine;
 
 public interface IData
@@ -9,7 +9,7 @@ public interface IData
 
     bool IsValid { get; }
 
-    FloatRange Range { get; }
+    SerializedFloatRange Range { get; }
 
     Vector3? Destination { get; }
 }

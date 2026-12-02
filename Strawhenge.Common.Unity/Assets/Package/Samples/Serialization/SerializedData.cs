@@ -1,5 +1,4 @@
 using System;
-using Strawhenge.Common.Ranges;
 using Strawhenge.Common.Unity.Serialization;
 using UnityEngine;
 
@@ -18,7 +17,7 @@ public class SerializedData : IData
 
     public bool IsValid => _isValid;
 
-    public FloatRange Range => _range.Value;
+    public SerializedFloatRange Range => _range;
 
     public Vector3? Destination => _destination.TryGetValue(out var destination) ? destination : null;
 }
