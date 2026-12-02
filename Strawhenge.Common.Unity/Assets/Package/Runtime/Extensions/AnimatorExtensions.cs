@@ -9,6 +9,14 @@ namespace Strawhenge.Common.Unity
 
         public static void SetFloat(this Animator animator, AnimatorParameter parameter, float value) =>
             animator.SetFloat(parameter.Id, value);
+        
+        public static void SetFloat(
+            this Animator animator,
+            AnimatorParameter parameter,
+            float value,
+            float dampTime,
+            float deltaTime) =>
+            animator.SetFloat(parameter.Id, value, dampTime, deltaTime);
 
         public static void SetBool(this Animator animator, AnimatorParameter parameter, bool value) =>
             animator.SetBool(parameter.Id, value);
