@@ -39,17 +39,24 @@ namespace Strawhenge.Common.Unity.Editor.Helpers
             return layer;
         }
 
+        /// <summary>
+        /// The layers with a <typeparamref name="TBehaviour"/> on any of their state machines (the root, or a
+        /// sub-state machine however deep), or on any of their states. Synced layers have no state machine of their
+        /// own, so they're never included.
+        /// </summary>
         public static IReadOnlyList<AnimatorControllerLayer> GetLayersContaining<TBehaviour>(
             this AnimatorController animatorController)
             where TBehaviour : StateMachineBehaviour
         {
             return animatorController.layers
-                .Where(HasStateMachine)
+                .Where(layer => layer.stateMachine != null && Contains(layer.stateMachine))
                 .ToArray();
 
-            static bool HasStateMachine(AnimatorControllerLayer animatorControllerLayer) =>
-                animatorControllerLayer.stateMachine.stateMachines
-                    .Any(stateMachine => stateMachine.stateMachine.behaviours.OfType<TBehaviour>().Any());
+            static bool Contains(AnimatorStateMachine root) =>
+                AnimatorControllerWalker.StateMachines(root)
+                    .Any(stateMachine => stateMachine.behaviours.OfType<TBehaviour>().Any()) ||
+                AnimatorControllerWalker.States(root)
+                    .Any(state => state.behaviours.OfType<TBehaviour>().Any());
         }
     }
 }
