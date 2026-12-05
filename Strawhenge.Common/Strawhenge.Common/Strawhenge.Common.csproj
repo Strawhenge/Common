@@ -9,7 +9,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="FunctionalUtilities" Version="1.2.8" />
+      <PackageReference Include="FunctionalUtilities" Version="1.3.0" />
     </ItemGroup>
 
     <Target Name="PostBuild" AfterTargets="PostBuildEvent">

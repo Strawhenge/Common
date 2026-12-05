@@ -5,7 +5,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "978bd38f5903f33bc57f64e13bcaa600f8ad25e8"
+      "hash": "1dc93f8e0b329c62a6c1a7b24440a3cf72cd8b95"
     },
     "com.unity.collab-proxy": {
       "version": "1.17.7",
