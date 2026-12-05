@@ -19,6 +19,42 @@ namespace Strawhenge.Common.Unity.Editor.Helpers
             }
         }
 
+        /// <summary>
+        /// Adds the parameters the controller is missing, with their default values. One it already has with another
+        /// type is left as it is (changing it could break the controller's own transitions) and reported instead.
+        /// </summary>
+        public static ParameterSetupResult EnsureParameters(
+            this AnimatorController animatorController,
+            params AnimatorParameterDefinition[] parameters) =>
+            animatorController.EnsureParameters((IEnumerable<AnimatorParameterDefinition>)parameters);
+
+        /// <inheritdoc cref="EnsureParameters(AnimatorController, AnimatorParameterDefinition[])"/>
+        public static ParameterSetupResult EnsureParameters(
+            this AnimatorController animatorController,
+            IEnumerable<AnimatorParameterDefinition> parameters)
+        {
+            var existing = animatorController.parameters;
+            var added = new List<string>();
+            var typeMismatches = new List<ParameterTypeMismatch>();
+
+            foreach (var parameter in parameters)
+            {
+                var match = System.Array.Find(existing, x => x.name == parameter.Name);
+
+                if (match == null)
+                {
+                    animatorController.AddParameter(parameter.Create());
+                    added.Add(parameter.Name);
+                }
+                else if (match.type != parameter.Type)
+                {
+                    typeMismatches.Add(new ParameterTypeMismatch(parameter.Name, parameter.Type, match.type));
+                }
+            }
+
+            return new ParameterSetupResult(added, typeMismatches);
+        }
+
         public static AnimatorControllerLayer CreateLayer(
             this AnimatorController animatorController,
             string layerName,
