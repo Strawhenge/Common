@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using FunctionalUtilities;
 using UnityEditor;
 using UnityEngine;
 
@@ -8,7 +9,7 @@ namespace Strawhenge.Common.Unity.Editor.Helpers
 {
     /// <summary>
     /// Draws a read-only "Private Fields" foldout in a custom inspector, listing a target's private instance fields
-    /// and their current values. Useful for watching a plain C# controller's state in play mode.
+    /// and their current values. Useful for watching a class's state in play mode.
     /// </summary>
     /// <remarks>
     /// Fields marked [SerializeField] are left out, as the default inspector already shows them.
@@ -18,19 +19,15 @@ namespace Strawhenge.Common.Unity.Editor.Helpers
     /// </remarks>
     public class PrivateFieldInspector<TTarget> where TTarget : class
     {
-        readonly Func<TTarget> _getTarget;
+        readonly Func<ValueMaybe<TTarget>> _getTarget;
         readonly FieldInfo[] _fields;
         bool _show;
 
         public PrivateFieldInspector(TTarget target) : this(() => target)
         {
         }
-
-        /// <summary>
-        /// For a target that may not exist yet (e.g. created in play mode): read each time it's drawn.
-        /// Return null when there's nothing to show.
-        /// </summary>
-        public PrivateFieldInspector(Func<TTarget> getTarget)
+      
+        public PrivateFieldInspector(Func<ValueMaybe<TTarget>> getTarget)
         {
             _getTarget = getTarget;
             _fields = typeof(TTarget)
@@ -48,11 +45,9 @@ namespace Strawhenge.Common.Unity.Editor.Helpers
             if (!_show)
                 return;
 
-            var target = _getTarget();
-
-            if (target == null)
+            if (!_getTarget().HasSome(out var target))
             {
-                EditorGUILayout.LabelField("Shown in play mode.");
+                EditorGUILayout.LabelField($"{typeof(TTarget).Name} not available.");
                 return;
             }
 
