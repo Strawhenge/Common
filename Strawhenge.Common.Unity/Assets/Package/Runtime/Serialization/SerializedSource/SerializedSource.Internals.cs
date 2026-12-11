@@ -2,11 +2,11 @@ namespace Strawhenge.Common.Unity.Serialization
 {
     public partial class SerializedSource<T, TSerialized, TScriptableObject>
     {
-        internal static string SerializedPropertyName => nameof(_serialized);
+        internal static string SerializedFieldName => nameof(_serialized);
 
-        internal static string ScriptableObjectPropertyName => nameof(_scriptableObject);
+        internal static string ScriptableObjectFieldName => nameof(_scriptableObject);
 
-        internal static string TypePropertyName => nameof(_type);
+        internal static string TypeFieldName => nameof(_type);
 
         internal TSerialized Serialized
         {

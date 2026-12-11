@@ -9,13 +9,13 @@ namespace Strawhenge.Common.Unity.Editor
     public class SerializedSourcePropertyDrawer : PropertyDrawer
     {
         static readonly string SerializedPropertyName =
-            SerializedSource<Object, Object, ScriptableObject>.SerializedPropertyName;
+            SerializedSource<Object, Object, ScriptableObject>.SerializedFieldName;
 
         static readonly string ScriptableObjectPropertyName =
-            SerializedSource<Object, Object, ScriptableObject>.ScriptableObjectPropertyName;
+            SerializedSource<Object, Object, ScriptableObject>.ScriptableObjectFieldName;
 
         static readonly string TypePropertyName =
-            SerializedSource<Object, Object, ScriptableObject>.TypePropertyName;
+            SerializedSource<Object, Object, ScriptableObject>.TypeFieldName;
 
         GUIStyle _menuStyle;
 
