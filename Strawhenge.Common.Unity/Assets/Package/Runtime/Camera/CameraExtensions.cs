@@ -11,8 +11,7 @@ namespace Strawhenge.Common.Unity
         {
             var pointToScreen = camera.WorldToViewportPoint(point);
 
-            return pointToScreen.z >= 0 &&
-                   pointToScreen.x >= 0 &&
+            return pointToScreen is { z: >= 0, x: >= 0 } &&
                    pointToScreen.x <= 1 &&
                    pointToScreen.y >= 0 &&
                    pointToScreen.y <= 1;

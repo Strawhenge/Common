@@ -24,7 +24,7 @@ namespace Strawhenge.Common.Unity.Serialization
 
         [Obsolete("Throws when max is less than min. Use " + nameof(TryGetFloatRange) + ", or " +
                   nameof(Min) + ", " + nameof(Max) + " and " + nameof(IsInRange) + ", which don't allocate.")]
-        public FloatRange Value => new FloatRange(_min, _max);
+        public FloatRange Value => new(_min, _max);
 
         public bool IsInRange(float value) => value >= _min && value <= _max;
 

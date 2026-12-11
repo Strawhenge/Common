@@ -13,11 +13,11 @@ namespace Strawhenge.Common.Unity.Tests
 
             var list = new List<GameObject>()
             {
-                new GameObject(),
-                new GameObject(),
+                new(),
+                new(),
                 myObject,
-                new GameObject(),
-                new GameObject(),
+                new(),
+                new(),
             };
 
             Object.DestroyImmediate(myObject);

@@ -14,7 +14,7 @@ namespace Strawhenge.Common.Unity.AnimatorBehaviours
         readonly Animator _animator;
         readonly Action<T> _subscribe;
         readonly Action<T> _unsubscribe;
-        readonly List<T> _stateMachines = new List<T>();
+        readonly List<T> _stateMachines = new();
 
         public StateMachineEvents(Animator animator, Action<T> subscribe, Action<T> unsubscribe)
         {
