@@ -376,6 +376,19 @@ MonoBehaviour:
         _value: {x: 0, y: 0, z: 0}
     _scriptableObject: {fileID: 11400000, guid: 6fc2db81117e5ca4c9552b162ad79401, type: 2}
     _type: 1
+  _flattenedData:
+    _serialized:
+      _id: 121
+      _name: Something Else
+      _isValid: 0
+      _range:
+        _min: 6
+        _max: 900
+      _destination:
+        _toggle: 1
+        _value: {x: 11, y: 0, z: 0}
+    _scriptableObject: {fileID: 11400000, guid: c4c768d00e5ff4b40b985c1fa6b15c97, type: 2}
+    _type: 1
 --- !u!114 &1954978832
 MonoBehaviour:
   m_ObjectHideFlags: 0
