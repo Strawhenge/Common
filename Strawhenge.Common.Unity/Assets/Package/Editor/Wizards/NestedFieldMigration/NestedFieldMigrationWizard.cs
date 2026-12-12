@@ -13,6 +13,15 @@ namespace Strawhenge.Common.Unity.Editor
     {
         internal const string Name = "Migrate To Nested Field";
 
+        const string Instructions =
+            "Copies the fields of every asset of a ScriptableObject type into one of its nested serialized fields, " +
+            "matching fields by name. Use it when a ScriptableObject's fields move into a nested object, such as " +
+            "the serialized version of a SerializedSource drawn with [Flatten].\n\n" +
+            "1. Add the nested field beside the old fields, keeping the old ones.\n" +
+            "2. Select the script and the nested field to copy into.\n" +
+            "3. Check the fields and assets listed below, then Migrate (one undo step).\n" +
+            "4. Check the migrated assets, then remove the old fields.";
+
         [MenuItem("Strawhenge/Common/" + Name)]
         public static void ShowEditorWindow()
         {
@@ -30,10 +39,15 @@ namespace Strawhenge.Common.Unity.Editor
         int _nestedFieldIndex;
         IReadOnlyList<FieldInfo> _nestedFields = Array.Empty<FieldInfo>();
         IReadOnlyList<ScriptableObject> _assets = Array.Empty<ScriptableObject>();
-        int _copiedFieldCount;
+
+        // Null until a script and nested field with fields to copy are chosen.
+        NestedFieldMigrationPlan _plan;
 
         protected override bool DrawWizardGUI()
         {
+            EditorGUILayout.HelpBox(Instructions, MessageType.Info);
+            EditorGUILayout.Space();
+
             var changed = base.DrawWizardGUI();
 
             if (_nestedFields.Count == 0)
@@ -42,11 +56,14 @@ namespace Strawhenge.Common.Unity.Editor
             var names = _nestedFields.Select(field => ObjectNames.NicifyVariableName(field.Name)).ToArray();
             var index = EditorGUILayout.Popup("Nested Field", _nestedFieldIndex, names);
 
-            if (index == _nestedFieldIndex)
-                return changed;
+            if (index != _nestedFieldIndex)
+            {
+                _nestedFieldIndex = index;
+                changed = true;
+            }
 
-            _nestedFieldIndex = index;
-            return true;
+            DrawPlan();
+            return changed;
         }
 
         void OnWizardUpdate() => Refresh();
@@ -59,9 +76,50 @@ namespace Strawhenge.Common.Unity.Editor
 
             EditorUtility.DisplayDialog(
                 Name,
-                $"Copied {_copiedFieldCount} field(s) into '{nestedField.Name}' on {_assets.Count} asset(s). " +
+                $"Copied {_plan.CopiedFields.Count} field(s) into '{nestedField.Name}' on {_assets.Count} asset(s). " +
                 "Check them, then remove the old fields.",
                 "OK");
+        }
+
+        void DrawPlan()
+        {
+            if (_plan == null)
+                return;
+
+            EditorGUILayout.Space();
+            DrawFieldNames($"Fields copied ({_plan.CopiedFields.Count})", _plan.CopiedFields);
+
+            if (_plan.UnmatchedFields.Count > 0)
+                DrawFieldNames(
+                    $"Left as they are, with no field of the same name ({_plan.UnmatchedFields.Count})",
+                    _plan.UnmatchedFields);
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField($"Assets to migrate ({_assets.Count})", EditorStyles.boldLabel);
+
+            foreach (var asset in _assets)
+            {
+                if (GUILayout.Button(AssetLabel(asset), EditorStyles.label))
+                    EditorGUIUtility.PingObject(asset);
+            }
+        }
+
+        static void DrawFieldNames(string heading, IReadOnlyList<string> fieldNames)
+        {
+            EditorGUILayout.LabelField(heading, EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(
+                string.Join(", ", fieldNames.Select(ObjectNames.NicifyVariableName)),
+                EditorStyles.wordWrappedLabel);
+        }
+
+        // Sub-assets share their main asset's path, so they're named too.
+        static string AssetLabel(ScriptableObject asset)
+        {
+            var path = AssetDatabase.GetAssetPath(asset);
+
+            return AssetDatabase.IsMainAsset(asset)
+                ? path
+                : $"{path} ({asset.name})";
         }
 
         void Refresh()
@@ -71,13 +129,10 @@ namespace Strawhenge.Common.Unity.Editor
             helpString = string.Empty;
             _nestedFields = Array.Empty<FieldInfo>();
             _assets = Array.Empty<ScriptableObject>();
-            _copiedFieldCount = 0;
+            _plan = null;
 
             if (_script == null)
-            {
-                helpString = "Select the ScriptableObject script whose assets to migrate.";
                 return;
-            }
 
             var type = _script.GetClass();
             if (type == null || !typeof(ScriptableObject).IsAssignableFrom(type))
@@ -96,7 +151,6 @@ namespace Strawhenge.Common.Unity.Editor
             _nestedFieldIndex = Mathf.Clamp(_nestedFieldIndex, 0, _nestedFields.Count - 1);
             var nestedField = _nestedFields[_nestedFieldIndex];
             var plan = NestedFieldMigration.Plan(type, nestedField);
-            _copiedFieldCount = plan.CopiedFields.Count;
 
             if (plan.CopiedFields.Count == 0)
             {
@@ -104,8 +158,8 @@ namespace Strawhenge.Common.Unity.Editor
                 return;
             }
 
+            _plan = plan;
             _assets = NestedFieldMigration.FindAssets(type);
-            helpString = Describe(type, nestedField, plan);
 
             if (_assets.Count == 0)
             {
@@ -114,19 +168,6 @@ namespace Strawhenge.Common.Unity.Editor
             }
 
             isValid = true;
-        }
-
-        string Describe(Type type, FieldInfo nestedField, NestedFieldMigrationPlan plan)
-        {
-            var description =
-                $"{_assets.Count} {type.Name} asset(s). Copies into '{nestedField.Name}': " +
-                string.Join(", ", plan.CopiedFields) + ".";
-
-            if (plan.UnmatchedFields.Count > 0)
-                description += " Left as they are (no field of the same name): " +
-                               string.Join(", ", plan.UnmatchedFields) + ".";
-
-            return description;
         }
     }
 }
