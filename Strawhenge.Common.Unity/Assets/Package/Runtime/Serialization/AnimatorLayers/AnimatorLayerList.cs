@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Strawhenge.Common.Unity.Serialization
 {
     [Serializable]
-    public class AnimatorLayerList
+    public class AnimatorLayerList : IAnimatorLayerList
     {
         internal static string AnimatorControllerFieldName => nameof(_animatorController);
 

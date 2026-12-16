@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Strawhenge.Common.Unity.Serialization;
@@ -10,7 +11,7 @@ namespace Strawhenge.Common.Unity.Editor
     // Draws a field for the animator controller, then a checkbox for each of its layers. Selected names the controller
     // doesn't have (it was changed, or the layer was renamed) are kept and listed as missing, until they're unchecked.
     [CustomPropertyDrawer(typeof(AnimatorLayerList))]
-    public class AnimatorLayerListPropertyDrawer : PropertyDrawer
+    public class AnimatorLayerListPropertyDrawer : PropertyDrawer, IFlattenablePropertyDrawer
     {
         const string LayersLabel = "Layers";
         const string MissingFormat = "{0} (missing)";
@@ -19,13 +20,17 @@ namespace Strawhenge.Common.Unity.Editor
 
         static float RowHeight => EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
 
-        public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
-        {
-            if (!property.isExpanded)
-                return EditorGUIUtility.singleLineHeight;
+        public Type FieldType => typeof(AnimatorLayerList);
 
-            // The foldout, the controller and the layers label, then either the message or the layers.
-            var rows = 3;
+        public override float GetPropertyHeight(SerializedProperty property, GUIContent label) =>
+            property.isExpanded
+                ? RowHeight + GetFlattenedHeight(property)
+                : EditorGUIUtility.singleLineHeight;
+
+        public float GetFlattenedHeight(SerializedProperty property)
+        {
+            // The controller and the layers label, then the message and the layers, if any.
+            var rows = 2;
 
             if (GetMessage(property) != null)
                 rows++;
@@ -50,11 +55,17 @@ namespace Strawhenge.Common.Unity.Editor
             using (new EditorGUI.IndentLevelScope())
             {
                 position.y += RowHeight;
-                EditorGUI.PropertyField(position, GetControllerProperty(property));
-
-                position.y += RowHeight;
-                DrawLayers(position, property);
+                DrawFlattened(position, property);
             }
+        }
+
+        public void DrawFlattened(Rect position, SerializedProperty property)
+        {
+            position.height = EditorGUIUtility.singleLineHeight;
+            EditorGUI.PropertyField(position, GetControllerProperty(property));
+
+            position.y += RowHeight;
+            DrawLayers(position, property);
         }
 
         static void DrawLayers(Rect position, SerializedProperty property)

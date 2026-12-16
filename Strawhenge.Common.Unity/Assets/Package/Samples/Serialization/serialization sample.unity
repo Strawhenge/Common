@@ -292,6 +292,12 @@ MonoBehaviour:
     _layerNames:
     - Layer 2
     - Layer 3
+  _source:
+    _serialized:
+      _animatorController: {fileID: 0}
+      _layerNames: []
+    _scriptableObject: {fileID: 11400000, guid: 3bae77cf21634164989645d0fc6fd15a, type: 2}
+    _type: 2
 --- !u!4 &1198779242
 Transform:
   m_ObjectHideFlags: 0

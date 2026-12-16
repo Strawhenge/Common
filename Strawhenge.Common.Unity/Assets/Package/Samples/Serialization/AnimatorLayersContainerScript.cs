@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using Strawhenge.Common.Unity.Serialization;
+using System.Linq;
 using UnityEngine;
 
 namespace Strawhenge.Common.Unity
@@ -9,11 +8,21 @@ namespace Strawhenge.Common.Unity
     {
         [SerializeField] AnimatorLayerList _layers;
 
+        [SerializeField] SerializedSource<
+            IAnimatorLayerList,
+            AnimatorLayerList,
+            AnimatorLayersListScriptableObject> _source;
+
         [ContextMenu(nameof(PrintLayers))]
         public void PrintLayers()
         {
-            foreach (var layer in _layers.LayerNames)
-                Debug.Log(layer);
+            Debug.Log(string.Join(", ", _layers.LayerNames));
+        }
+
+        [ContextMenu(nameof(PrintSourceLayers))]
+        public void PrintSourceLayers()
+        {
+            Debug.Log(string.Join(", ", _source.GetValue().LayerNames));
         }
     }
 }
