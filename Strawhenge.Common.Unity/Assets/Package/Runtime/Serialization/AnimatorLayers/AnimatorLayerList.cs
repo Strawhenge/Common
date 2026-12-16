@@ -12,7 +12,7 @@ namespace Strawhenge.Common.Unity.Serialization
         internal static string LayerNamesFieldName => nameof(_layerNames);
 
         [SerializeField] RuntimeAnimatorController _animatorController;
-        [SerializeField] string[] _layerNames;
+        [SerializeField] string[] _layerNames = Array.Empty<string>();
 
         public IReadOnlyList<string> LayerNames => _layerNames;
     }
