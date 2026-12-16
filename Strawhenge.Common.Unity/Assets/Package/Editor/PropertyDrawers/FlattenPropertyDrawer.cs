@@ -16,11 +16,34 @@ namespace Strawhenge.Common.Unity.Editor
     {
         const string NotSupportedMessage = "[Flatten] only works on a field of a serializable class or struct.";
 
-        static readonly Dictionary<Type, IFlattenablePropertyDrawer> DrawersByFieldType =
-            TypeCache.GetTypesDerivedFrom<IFlattenablePropertyDrawer>()
+        static readonly Dictionary<Type, IFlattenablePropertyDrawer> DrawersByFieldType = FindDrawers();
+
+        static Dictionary<Type, IFlattenablePropertyDrawer> FindDrawers()
+        {
+            var drawersByFieldType = new Dictionary<Type, IFlattenablePropertyDrawer>();
+
+            // Ordered, so the same one is used every time.
+            var drawerTypes = TypeCache.GetTypesDerivedFrom<IFlattenablePropertyDrawer>()
                 .Where(type => !type.IsAbstract && !type.IsGenericTypeDefinition)
-                .Select(type => (IFlattenablePropertyDrawer)Activator.CreateInstance(type))
-                .ToDictionary(drawer => drawer.FieldType);
+                .OrderBy(type => type.FullName, StringComparer.Ordinal);
+
+            foreach (var drawerType in drawerTypes)
+            {
+                var drawer = (IFlattenablePropertyDrawer)Activator.CreateInstance(drawerType);
+
+                if (drawersByFieldType.TryGetValue(drawer.FieldType, out var existing))
+                {
+                    Debug.LogWarning(
+                        $"'{drawerType.FullName}' and '{existing.GetType().FullName}' both flatten " +
+                        $"'{drawer.FieldType.Name}' - using '{existing.GetType().FullName}'.");
+                    continue;
+                }
+
+                drawersByFieldType.Add(drawer.FieldType, drawer);
+            }
+
+            return drawersByFieldType;
+        }
 
         public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
         {
