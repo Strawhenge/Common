@@ -12,8 +12,8 @@ namespace Strawhenge.Common.Unity
         [ContextMenu(nameof(PrintLayers))]
         public void PrintLayers()
         {
-            foreach (var layerId in _layers.LayerIds)
-                Debug.Log(layerId);
+            foreach (var layer in _layers.LayerNames)
+                Debug.Log(layer);
         }
     }
 }

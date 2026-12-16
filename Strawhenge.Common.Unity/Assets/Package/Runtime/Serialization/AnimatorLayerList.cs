@@ -8,8 +8,8 @@ namespace Strawhenge.Common.Unity.Serialization
     public class AnimatorLayerList
     {
         [SerializeField] RuntimeAnimatorController _animatorController;
-        [SerializeField] int[] _layerIds;
+        [SerializeField] string[] _layerNames;
         
-        public IReadOnlyList<int> LayerIds => _layerIds;
+        public IReadOnlyList<string> LayerNames => _layerNames;
     }
 }
