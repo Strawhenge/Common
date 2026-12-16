@@ -288,8 +288,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _layers:
-    _animatorController: {fileID: 0}
-    _layerIds: 
+    _animatorController: {fileID: 9100000, guid: c8bde204762f9784fa6d99783808a7c2, type: 2}
+    _layerNames:
+    - Layer 2
+    - Layer 3
 --- !u!4 &1198779242
 Transform:
   m_ObjectHideFlags: 0
