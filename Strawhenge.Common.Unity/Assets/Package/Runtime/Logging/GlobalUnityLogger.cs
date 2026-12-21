@@ -9,7 +9,16 @@ namespace Strawhenge.Common.Unity
     {
         static Func<LogLevel> _getLogLevel = () => LogLevel.All;
 
-        public static void Configure(Func<LogLevel> getLogLevel) => _getLogLevel = getLogLevel;
+        public static void Configure(Func<LogLevel> getLogLevel)
+        {
+            if (getLogLevel == null)
+            {
+                Debug.LogError("Cannot configure Unity logger with null log level function.");
+                return;
+            }
+            
+            _getLogLevel = getLogLevel;
+        }
 
         public static ILogger Instance { get; } = new LogLevelsDecorator(new GlobalUnityLogger(), GetLogLevel);
 
