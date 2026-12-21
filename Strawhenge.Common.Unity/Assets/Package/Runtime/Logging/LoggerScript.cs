@@ -6,7 +6,7 @@ namespace Strawhenge.Common.Unity
 {
     public class LoggerScript : MonoBehaviour
     {
-        [SerializeField] LogLevel _logLevel = LogLevel.All;
+        [SerializeField] LogSettingsScriptableObject _settings;
 
         ILogger _logger;
 
@@ -21,7 +21,7 @@ namespace Strawhenge.Common.Unity
         {
             return new LogLevelsDecorator(
                 innerLogger: new UnityLogger(gameObject),
-                getLogLevel: () => _logLevel);
+                getLogLevel: () => _settings?.LogLevel ?? LogLevel.All);
         }
     }
 }
