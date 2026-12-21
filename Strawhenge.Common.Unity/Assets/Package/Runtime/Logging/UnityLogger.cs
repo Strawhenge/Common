@@ -1,4 +1,5 @@
 using System;
+using Strawhenge.Common.Logging;
 using UnityEngine;
 using ILogger = Strawhenge.Common.Logging.ILogger;
 using Object = UnityEngine.Object;
@@ -13,6 +14,8 @@ namespace Strawhenge.Common.Unity
         {
             _context = context;
         }
+
+        public bool IsEnabled(LogLevel level) => true;
 
         public void LogInformation(string message)
         {

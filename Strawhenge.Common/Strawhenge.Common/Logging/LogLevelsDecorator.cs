@@ -15,6 +15,8 @@ namespace Strawhenge.Common.Logging
         
         LogLevel LogLevel => _getLogLevel();
 
+        public bool IsEnabled(LogLevel level) => LogLevel.HasFlag(level);
+
         public void LogInformation(string message)
         {
             if (LogLevel.HasFlag(LogLevel.Information))

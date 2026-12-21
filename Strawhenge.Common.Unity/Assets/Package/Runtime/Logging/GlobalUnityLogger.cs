@@ -1,4 +1,5 @@
 using System;
+using Strawhenge.Common.Logging;
 using UnityEngine;
 using ILogger = Strawhenge.Common.Logging.ILogger;
 
@@ -6,11 +7,19 @@ namespace Strawhenge.Common.Unity
 {
     public class GlobalUnityLogger : ILogger
     {
-        public static GlobalUnityLogger Instance { get; } = new();
+        static Func<LogLevel> _getLogLevel = () => LogLevel.All;
+
+        public static void Configure(Func<LogLevel> getLogLevel) => _getLogLevel = getLogLevel;
+
+        public static ILogger Instance { get; } = new LogLevelsDecorator(new GlobalUnityLogger(), GetLogLevel);
+
+        static LogLevel GetLogLevel() => _getLogLevel();
 
         GlobalUnityLogger()
         {
         }
+
+        public bool IsEnabled(LogLevel level) => true;
 
         public void LogInformation(string message)
         {

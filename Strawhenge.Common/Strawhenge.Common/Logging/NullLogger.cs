@@ -10,6 +10,8 @@ namespace Strawhenge.Common.Logging
         {
         }
 
+        public bool IsEnabled(LogLevel level) => false;
+
         public void LogInformation(string message)
         {
         }

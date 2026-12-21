@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Strawhenge.Common.Logging
 {
@@ -10,6 +11,8 @@ namespace Strawhenge.Common.Logging
         {
             _loggers = loggers;
         }
+
+        public bool IsEnabled(LogLevel level) => _loggers.Any(logger => logger.IsEnabled(level));
 
         public void LogInformation(string message) => _loggers.ForEach(logger => logger.LogInformation(message));
 
