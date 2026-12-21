@@ -12,10 +12,10 @@ namespace Strawhenge.Common.Logging
             _innerLogger = innerLogger;
             _getLogLevel = getLogLevel;
         }
-        
+
         LogLevel LogLevel => _getLogLevel();
 
-        public bool IsEnabled(LogLevel level) => LogLevel.HasFlag(level);
+        public bool IsEnabled(LogLevel level) => LogLevel.HasFlag(level) && _innerLogger.IsEnabled(level);
 
         public void LogInformation(string message)
         {
