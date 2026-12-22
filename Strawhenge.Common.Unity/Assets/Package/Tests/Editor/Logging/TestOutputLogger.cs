@@ -10,7 +10,7 @@ namespace Strawhenge.Common.Unity.Tests.Editor
     /// </summary>
     class TestOutputLogger : ILogger
     {
-        readonly List<string> _messages = new List<string>();
+        readonly List<string> _messages = new();
 
         public IReadOnlyList<string> Messages => _messages;
 

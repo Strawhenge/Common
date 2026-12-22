@@ -142,7 +142,7 @@ namespace Strawhenge.Common.Unity.Editor.PropertyDrawers
 
             return controller is AnimatorController animatorController
                 ? animatorController.layers.Select(layer => layer.name).ToArray()
-                : new string[0];
+                : Array.Empty<string>();
         }
 
         static string[] GetMissingLayerNames(SerializedProperty property) =>

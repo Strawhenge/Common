@@ -86,7 +86,7 @@ namespace Strawhenge.Common.Unity.Tests.Editor
         {
             var directory = Path.Combine(_directory, "Missing");
 
-            LogFileTemplate.WriteIfMissing(directory, new string[0], _logger);
+            LogFileTemplate.WriteIfMissing(directory, Array.Empty<string>(), _logger);
 
             Assert.IsFalse(Directory.Exists(directory));
             StringAssert.StartsWith("[Warning]", _logger.Messages.Single());

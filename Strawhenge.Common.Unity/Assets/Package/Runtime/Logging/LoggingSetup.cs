@@ -31,8 +31,8 @@ namespace Strawhenge.Common.Unity.Logging
         const string DefaultDirectoryName = "Logs";
         const string AssetExtension = ".asset";
 
-        static readonly object CategoriesLock = new object();
-        static readonly HashSet<string> ReportedCategories = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        static readonly object CategoriesLock = new();
+        static readonly HashSet<string> ReportedCategories = new(StringComparer.OrdinalIgnoreCase);
 
         static bool _isConfigured;
         static int _mainThreadId;

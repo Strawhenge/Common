@@ -127,11 +127,9 @@ namespace Strawhenge.Common.Unity.Tests.Logging
 
         class RecordingLogHandler : ILogHandler
         {
-            public List<(LogType LogType, Object Context, string Text, bool IsCategorized)> Messages { get; } =
-                new List<(LogType, Object, string, bool)>();
+            public List<(LogType LogType, Object Context, string Text, bool IsCategorized)> Messages { get; } = new();
 
-            public List<(Exception Exception, bool IsCategorized)> Exceptions { get; } =
-                new List<(Exception, bool)>();
+            public List<(Exception Exception, bool IsCategorized)> Exceptions { get; } = new();
 
             public void LogFormat(LogType logType, Object context, string format, params object[] args) =>
                 Messages.Add((logType, context, string.Format(format, args), CategorizedLog.IsActive));

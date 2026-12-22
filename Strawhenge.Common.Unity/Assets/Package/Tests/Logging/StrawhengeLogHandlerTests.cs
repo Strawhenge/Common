@@ -29,7 +29,7 @@ namespace Strawhenge.Common.Unity.Tests.Logging
         }
 
         StrawhengeLogHandler CreateHandler(bool addPrefixes) =>
-            new StrawhengeLogHandler(_innerHandler, () => _isMainThread, () => _uncategorizedLogLevel, addPrefixes);
+            new(_innerHandler, () => _isMainThread, () => _uncategorizedLogLevel, addPrefixes);
 
         [TearDown]
         public void TearDown()
@@ -192,9 +192,9 @@ namespace Strawhenge.Common.Unity.Tests.Logging
 
         class FakeLogHandler : ILogHandler
         {
-            public List<LoggedMessage> Messages { get; } = new List<LoggedMessage>();
+            public List<LoggedMessage> Messages { get; } = new();
 
-            public List<LoggedException> Exceptions { get; } = new List<LoggedException>();
+            public List<LoggedException> Exceptions { get; } = new();
 
             public void LogFormat(LogType logType, Object context, string format, params object[] args) =>
                 Messages.Add(new LoggedMessage(
