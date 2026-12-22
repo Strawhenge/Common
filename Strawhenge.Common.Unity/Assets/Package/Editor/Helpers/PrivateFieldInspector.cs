@@ -21,7 +21,6 @@ namespace Strawhenge.Common.Unity.Editor.Helpers
     {
         readonly Func<ValueMaybe<TTarget>> _getTarget;
         readonly FieldInfo[] _fields;
-        bool _show;
 
         public PrivateFieldInspector(TTarget target) : this(() => target)
         {
@@ -36,13 +35,13 @@ namespace Strawhenge.Common.Unity.Editor.Helpers
                 .ToArray();
         }
 
-        public bool IsShowing => _show;
+        public bool IsShowing { get; private set; }
 
         public void Inspect()
         {
-            _show = EditorGUILayout.Foldout(_show, "Private Fields");
+            IsShowing = EditorGUILayout.Foldout(IsShowing, "Private Fields");
 
-            if (!_show)
+            if (!IsShowing)
                 return;
 
             if (!_getTarget().HasSome(out var target))

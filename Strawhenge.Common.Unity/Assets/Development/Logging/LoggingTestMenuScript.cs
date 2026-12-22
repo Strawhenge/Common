@@ -23,8 +23,7 @@ namespace Development.Logging
         [SerializeField] Button _exceptionButton;
         [SerializeField] Button _throwButton;
 
-        static readonly string[] LoggerTypes = new[]
-        {
+        static readonly string[] LoggerTypes = {
             GlobalUnityLogger,
             LoggerScriptWithSettings,
             LoggerScriptWithoutSettings,

@@ -14,9 +14,12 @@ namespace Strawhenge.Common.Unity.Editor.PropertyDrawers
         const string FindInRootHierarchy = "Find In Root Hierarchy";
         const string FindInScene = "Find In Scene";
 
-        static readonly string[] Options = new[]
+        static readonly string[] Options =
         {
-            Clear, FindInHierarchy, FindInRootHierarchy, FindInScene
+            Clear, 
+            FindInHierarchy, 
+            FindInRootHierarchy, 
+            FindInScene
         };
 
         GUIStyle _menuStyle;

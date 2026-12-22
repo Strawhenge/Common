@@ -9,7 +9,7 @@ namespace Strawhenge.Common.Unity.Extensions
         {
             transform.GetPositionAndRotation(out var position, out var rotation);
 
-            return new PositionAndRotation()
+            return new PositionAndRotation
             {
                 Position = position,
                 Rotation = rotation

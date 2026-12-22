@@ -12,13 +12,13 @@ namespace Strawhenge.Common.Unity.Tests
         {
             var myObject = new GameObject("Object to destroy");
 
-            var list = new List<GameObject>()
+            var list = new List<GameObject>
             {
                 new(),
                 new(),
                 myObject,
                 new(),
-                new(),
+                new()
             };
 
             Object.DestroyImmediate(myObject);
@@ -34,13 +34,13 @@ namespace Strawhenge.Common.Unity.Tests
             var myObject = new GameObject("Object to destroy");
             var myCollider = myObject.AddComponent<SphereCollider>();
 
-            var list = new List<Collider>()
+            var list = new List<Collider>
             {
                 new GameObject().AddComponent<SphereCollider>(),
                 new GameObject().AddComponent<SphereCollider>(),
                 myCollider,
                 new GameObject().AddComponent<SphereCollider>(),
-                new GameObject().AddComponent<SphereCollider>(),
+                new GameObject().AddComponent<SphereCollider>()
             };
 
             Object.DestroyImmediate(myObject);
