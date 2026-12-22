@@ -14,8 +14,7 @@ namespace Strawhenge.Common.Unity
     {
         readonly Object _context;
         readonly Func<LogLevel> _getLogLevel;
-
-        /// <param name="context">Object the messages relate to, or null for none.</param>
+        
         public CategorizedUnityLogger(Object context, Func<LogLevel> getLogLevel)
         {
             _context = context;
