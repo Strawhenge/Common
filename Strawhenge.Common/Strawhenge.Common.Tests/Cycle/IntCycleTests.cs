@@ -16,7 +16,7 @@ namespace Strawhenge.Common.Tests.Cycle
             new Three_items_after_next<int>(0, 10, int.MaxValue),
             new Three_items_after_next_twice<int>(0, 10, int.MaxValue),
             new Three_items_after_previous<int>(0, 10, int.MaxValue),
-            new Three_items_after_previous_twice<int>(0, 10, int.MaxValue),
+            new Three_items_after_previous_twice<int>(0, 10, int.MaxValue)
         };
 
         public static readonly IEnumerable<object[]> CurrentTestData = TestCases

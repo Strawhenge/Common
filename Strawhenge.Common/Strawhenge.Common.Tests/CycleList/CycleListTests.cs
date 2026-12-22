@@ -116,7 +116,7 @@ namespace Strawhenge.Common.Tests.CycleList
         [Fact]
         public void Next_should_return_new_added_item_in_sequence_when_predicate_matches()
         {
-            var newItem = new SampleItem() { IsEnabled = true };
+            var newItem = new SampleItem { IsEnabled = true };
 
             _items[1].IsEnabled = true;
             _items[2].IsEnabled = true;
