@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FunctionalUtilities;
 using Strawhenge.Common.Logging.Files;
 using Xunit;
 
@@ -75,8 +76,8 @@ namespace Strawhenge.Common.Tests.Logging.Files
             writer.Write("First");
             writer.Write("Second");
 
-            Assert.True(writer.IsFaulted);
-            Assert.IsType<IOException>(writer.Fault);
+            Assert.True(writer.Fault.HasSome(out var fault));
+            Assert.IsType<IOException>(fault);
             Assert.Equal(1, output.WriteAttempts);
         }
 
@@ -86,7 +87,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
             _writer.Dispose();
             _writer.Write("Message");
 
-            Assert.False(_writer.IsFaulted);
+            Assert.False(_writer.Fault.HasSome());
         }
 
         [Fact]

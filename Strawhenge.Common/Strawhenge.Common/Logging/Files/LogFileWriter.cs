@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using FunctionalUtilities;
 
 namespace Strawhenge.Common.Logging.Files
 {
@@ -39,11 +40,16 @@ namespace Strawhenge.Common.Logging.Files
         }
 
         /// <summary>
-        /// The exception that stopped writing, or null while writing works.
+        /// The exception that stopped writing, or none while writing works.
         /// </summary>
-        public Exception Fault => _fault;
-
-        public bool IsFaulted => _fault != null;
+        public Maybe<Exception> Fault
+        {
+            get
+            {
+                var fault = _fault;
+                return fault == null ? Maybe.None<Exception>() : Maybe.Some(fault);
+            }
+        }
 
         /// <summary>
         /// Writes "[timestamp] message", followed by the stack trace indented on the lines below, if one is given.

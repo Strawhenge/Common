@@ -1,3 +1,4 @@
+using FunctionalUtilities;
 using Strawhenge.Common.Logging;
 using Strawhenge.Common.Logging.Files;
 using Xunit;
@@ -12,8 +13,8 @@ namespace Strawhenge.Common.Tests.Logging.Files
             var result = LogFileSettingsParser.Parse(string.Empty);
 
             Assert.Empty(result.Problems);
-            Assert.True(result.Settings.Enabled);
-            Assert.Null(result.Settings.Directory);
+            Assert.False(result.Settings.Enabled);
+            Assert.False(result.Settings.Directory.HasSome());
             Assert.Equal(LogFileSettings.DefaultMaxFiles, result.Settings.MaxFiles);
             Assert.Null(result.Settings.DefaultLogLevel);
             Assert.Null(result.Settings.UncategorizedLogLevel);
@@ -25,7 +26,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
         {
             var result = LogFileSettingsParser.Parse(
                 "# Log file settings\n" +
-                "Enabled = false\n" +
+                "Enabled = true\n" +
                 "Directory = C:\\Logs\\My Game\n" +
                 "MaxFiles = 3\n" +
                 "\n" +
@@ -42,8 +43,9 @@ namespace Strawhenge.Common.Tests.Logging.Files
             Assert.Empty(result.Problems);
 
             var settings = result.Settings;
-            Assert.False(settings.Enabled);
-            Assert.Equal("C:\\Logs\\My Game", settings.Directory);
+            Assert.True(settings.Enabled);
+            Assert.True(settings.Directory.HasSome(out var directory));
+            Assert.Equal("C:\\Logs\\My Game", directory);
             Assert.Equal(3, settings.MaxFiles);
             Assert.Equal(LogLevel.Warning | LogLevel.Error, settings.DefaultLogLevel);
             Assert.Equal(LogLevel.Error, settings.UncategorizedLogLevel);
@@ -131,12 +133,25 @@ namespace Strawhenge.Common.Tests.Logging.Files
             AssertSingleProblem(result, "Line 1:", "MaxFiles");
         }
 
+        [Theory]
+        [InlineData("Enabled = true", true)]
+        [InlineData("enabled = TRUE", true)]
+        [InlineData("Enabled = false", false)]
+        [InlineData("# Enabled = true", false)]
+        [InlineData("MaxFiles = 3", false)]
+        public void Should_only_enable_logging_when_enabled_is_set_to_true(string text, bool expected)
+        {
+            var settings = Parse(text);
+
+            Assert.Equal(expected, settings.Enabled);
+        }
+
         [Fact]
         public void Should_report_invalid_enabled_and_keep_default()
         {
             var result = LogFileSettingsParser.Parse("Enabled = maybe");
 
-            Assert.True(result.Settings.Enabled);
+            Assert.False(result.Settings.Enabled);
             AssertSingleProblem(result, "Line 1:", "Enabled");
         }
 
@@ -145,7 +160,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
         {
             var settings = Parse("Directory =   ");
 
-            Assert.Null(settings.Directory);
+            Assert.False(settings.Directory.HasSome());
         }
 
         [Fact]
@@ -221,7 +236,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
             var result = LogFileSettingsParser.Parse(null);
 
             Assert.Empty(result.Problems);
-            Assert.True(result.Settings.Enabled);
+            Assert.False(result.Settings.Enabled);
         }
 
         static LogFileSettings Parse(string text)

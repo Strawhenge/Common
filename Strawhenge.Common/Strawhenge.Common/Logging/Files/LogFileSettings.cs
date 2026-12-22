@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FunctionalUtilities;
 
 namespace Strawhenge.Common.Logging.Files
 {
@@ -8,7 +9,7 @@ namespace Strawhenge.Common.Logging.Files
         public const int DefaultMaxFiles = 10;
 
         public static LogFileSettings Default { get; } = new LogFileSettings(
-            enabled: true,
+            enabled: false,
             directory: null,
             maxFiles: DefaultMaxFiles,
             defaultLogLevel: null,
@@ -29,7 +30,9 @@ namespace Strawhenge.Common.Logging.Files
                 throw new ArgumentOutOfRangeException(nameof(maxFiles), maxFiles, "Must be at least 1.");
 
             Enabled = enabled;
-            Directory = string.IsNullOrWhiteSpace(directory) ? null : directory.Trim();
+            Directory = string.IsNullOrWhiteSpace(directory)
+                ? Maybe.None<string>()
+                : Maybe.Some(directory.Trim());
             MaxFiles = maxFiles;
             DefaultLogLevel = defaultLogLevel;
             UncategorizedLogLevel = uncategorizedLogLevel;
@@ -45,9 +48,9 @@ namespace Strawhenge.Common.Logging.Files
         public bool Enabled { get; }
 
         /// <summary>
-        /// Directory to write log files to, or null when not set (the caller chooses a default).
+        /// Directory to write log files to, or none when not set (the caller chooses a default).
         /// </summary>
-        public string Directory { get; }
+        public Maybe<string> Directory { get; }
 
         /// <summary>
         /// Number of log files to keep, including the current run's.

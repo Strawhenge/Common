@@ -7,6 +7,7 @@ namespace Strawhenge.Common.Logging.Files
     /// <summary>
     /// Parses log file settings from INI style text. Problems are reported, never thrown;
     /// a setting with a bad value keeps its default.
+    /// Logging is off unless the text sets <c>Enabled = true</c>.
     /// </summary>
     /// <example>
     /// # Comments start with # or ;
