@@ -50,6 +50,38 @@ namespace Strawhenge.Common.Tests.Logging.Files
         }
 
         [Fact]
+        public void Should_use_global_entry()
+        {
+            var overrides = Create("[Levels]\nDefault = Warning\nGlobal = Error\n[Categories]\nGlobal = None");
+
+            Assert.Equal(LogLevel.Error, overrides.GetGlobalLogLevel(Configured));
+        }
+
+        [Fact]
+        public void Should_use_default_for_global_without_entry()
+        {
+            var overrides = Create("[Levels]\nDefault = Warning");
+
+            Assert.Equal(LogLevel.Warning, overrides.GetGlobalLogLevel(Configured));
+        }
+
+        [Fact]
+        public void Should_use_configured_level_for_global_without_entry_or_default()
+        {
+            var overrides = Create("[Levels]\nUncategorized = Error");
+
+            Assert.Equal(Configured, overrides.GetGlobalLogLevel(Configured));
+        }
+
+        [Fact]
+        public void Should_not_treat_a_category_named_global_as_global()
+        {
+            var overrides = Create("[Categories]\nGlobal = Error");
+
+            Assert.Equal(Configured, overrides.GetGlobalLogLevel(Configured));
+        }
+
+        [Fact]
         public void Should_use_uncategorized_entry()
         {
             var overrides = Create("[Levels]\nDefault = Warning\nUncategorized = Error");
@@ -83,6 +115,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
             Assert.Equal(Configured, overrides.GetCategoryLogLevel("Player", Configured));
             Assert.Equal(Configured, overrides.GetCategoryLogLevel("Inventory", Configured));
             Assert.Equal(Configured, overrides.GetUncategorizedLogLevel(Configured));
+            Assert.Equal(Configured, overrides.GetGlobalLogLevel(Configured));
         }
 
         [Fact]
@@ -90,6 +123,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
         {
             Assert.Equal(Configured, LogLevelOverrides.None.GetCategoryLogLevel("Player", Configured));
             Assert.Equal(Configured, LogLevelOverrides.None.GetUncategorizedLogLevel(Configured));
+            Assert.Equal(Configured, LogLevelOverrides.None.GetGlobalLogLevel(Configured));
         }
 
         static LogLevelOverrides Create(string text, bool enable = true)

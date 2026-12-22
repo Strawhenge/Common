@@ -55,8 +55,12 @@ namespace Strawhenge.Common.Logging.Files
             text.AppendLine($"{LogFileSettingsParser.MaxFilesKey} = {LogFileSettings.DefaultMaxFiles}");
             text.AppendLine();
             text.AppendLine($"[{LogFileSettingsParser.LevelsSection}]");
-            text.AppendLine("# For categories without their own line under [Categories]. Not set: the levels set in the game.");
+            text.AppendLine("# For categories without their own line under [Categories], and Global if it isn't set.");
+            text.AppendLine("# Not set: the levels set in the game.");
             text.AppendLine($"# {LogFileSettingsParser.DefaultKey} = Warning, Error");
+            text.AppendLine();
+            text.AppendLine("# For the global logger. Not set: Default, or the levels set in the game.");
+            text.AppendLine($"# {LogFileSettingsParser.GlobalKey} = Warning, Error");
             text.AppendLine();
             text.AppendLine("# For messages without a category, such as direct Debug.Log calls. Not set: the levels set in the game.");
             text.AppendLine($"# {LogFileSettingsParser.UncategorizedKey} = Warning, Error");

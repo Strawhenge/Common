@@ -31,6 +31,14 @@ namespace Strawhenge.Common.Logging.Files
         }
 
         /// <summary>
+        /// [Levels] Global, otherwise [Levels] Default, otherwise <paramref name="configured"/>. For the global logger.
+        /// </summary>
+        public LogLevel GetGlobalLogLevel(LogLevel configured) =>
+            _settings.Enabled
+                ? _settings.GlobalLogLevel ?? _settings.DefaultLogLevel ?? configured
+                : configured;
+
+        /// <summary>
         /// [Levels] Uncategorized, otherwise <paramref name="configured"/>.
         /// For messages that don't come through <see cref="ILogger"/>, such as direct Debug.Log calls.
         /// </summary>
