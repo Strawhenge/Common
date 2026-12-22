@@ -23,24 +23,27 @@ namespace Strawhenge.Common.Tests.CycleTests
             new Three_items_after_previous_twice<object>(One, Two, Three),
         };
 
-        public static readonly IEnumerable<object[]> Current_TestData = TestCases.Select(x => x.CreateTestForCurrent());
-        public static readonly IEnumerable<object[]> Next_TestData = TestCases.Select(x => x.CreateTestForNext());
-
-        public static readonly IEnumerable<object[]> Previous_TestData =
-            TestCases.Select(x => x.CreateTestForPrevious());
+        public static readonly IEnumerable<object[]> CurrentTestData = TestCases
+            .Select(x => x.CreateTestForCurrent());
 
         [Theory]
-        [MemberData(nameof(Current_TestData))]
+        [MemberData(nameof(CurrentTestData))]
         public override void Current(Cycle<object> cycle, Action<Cycle<object>> performSequence, object expected) =>
             base.Current(cycle, performSequence, expected);
 
+        public static readonly IEnumerable<object[]> NextTestData = TestCases
+            .Select(x => x.CreateTestForNext());
+
         [Theory]
-        [MemberData(nameof(Next_TestData))]
+        [MemberData(nameof(NextTestData))]
         public override void Next(Cycle<object> cycle, Action<Cycle<object>> performSequence, object expected) =>
             base.Next(cycle, performSequence, expected);
 
+        public static readonly IEnumerable<object[]> PreviousTestData = TestCases
+            .Select(x => x.CreateTestForPrevious());
+
         [Theory]
-        [MemberData(nameof(Previous_TestData))]
+        [MemberData(nameof(PreviousTestData))]
         public override void Previous(Cycle<object> cycle, Action<Cycle<object>> performTest, object expected) =>
             base.Previous(cycle, performTest, expected);
     }

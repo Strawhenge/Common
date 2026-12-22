@@ -18,20 +18,25 @@ namespace Strawhenge.Common.Tests.CycleTests
             new Three_items_after_previous_twice<int>(0, 10, int.MaxValue),
         };
 
-        public static readonly IEnumerable<object[]> Current_TestData = TestCases.Select(x => x.CreateTestForCurrent());
-        public static readonly IEnumerable<object[]> Next_TestData = TestCases.Select(x => x.CreateTestForNext());
-        public static readonly IEnumerable<object[]> Previous_TestData = TestCases.Select(x => x.CreateTestForPrevious());
+        public static readonly IEnumerable<object[]> CurrentTestData = TestCases
+            .Select(x => x.CreateTestForCurrent());
 
         [Theory]
-        [MemberData(nameof(Current_TestData))]
+        [MemberData(nameof(CurrentTestData))]
         public override void Current(Cycle<int> cycle, Action<Cycle<int>> performSequence, int expected) => base.Current(cycle, performSequence, expected);
 
-        [Theory]
-        [MemberData(nameof(Next_TestData))]
-        public override void Next(Cycle<int> cycle, Action<Cycle<int>> performSequence, int expected) => base.Next(cycle, performSequence, expected);
+        public static readonly IEnumerable<object[]> NextTestData = TestCases
+            .Select(x => x.CreateTestForNext());
 
         [Theory]
-        [MemberData(nameof(Previous_TestData))]
+        [MemberData(nameof(NextTestData))]
+        public override void Next(Cycle<int> cycle, Action<Cycle<int>> performSequence, int expected) => base.Next(cycle, performSequence, expected);
+
+        public static readonly IEnumerable<object[]> PreviousTestData = TestCases
+            .Select(x => x.CreateTestForPrevious());
+
+        [Theory]
+        [MemberData(nameof(PreviousTestData))]
         public override void Previous(Cycle<int> cycle, Action<Cycle<int>> performTest, int expected) => base.Previous(cycle, performTest, expected);
     }
 }
