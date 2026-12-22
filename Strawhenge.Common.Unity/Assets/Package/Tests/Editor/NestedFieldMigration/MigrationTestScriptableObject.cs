@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor.Tests
+namespace Strawhenge.Common.Unity.Tests.Editor
 {
     // The old fields (all but _settings), and the nested object they're migrated into. The rest aren't nestable.
     public class MigrationTestScriptableObject : ScriptableObject

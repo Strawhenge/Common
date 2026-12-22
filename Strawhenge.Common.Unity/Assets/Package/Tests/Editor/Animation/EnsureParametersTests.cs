@@ -1,13 +1,13 @@
-using NUnit.Framework;
-using Strawhenge.Common.Unity.Editor.Helpers;
 using System;
 using System.Linq;
+using NUnit.Framework;
 using Strawhenge.Common.Unity.Animation;
+using Strawhenge.Common.Unity.Editor.Helpers;
 using UnityEditor.Animations;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Strawhenge.Common.Unity.Editor.Tests
+namespace Strawhenge.Common.Unity.Tests.Editor
 {
     public class EnsureParametersTests
     {

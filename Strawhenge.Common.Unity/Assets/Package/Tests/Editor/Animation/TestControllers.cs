@@ -1,6 +1,6 @@
 using UnityEditor.Animations;
 
-namespace Strawhenge.Common.Unity.Editor.Tests
+namespace Strawhenge.Common.Unity.Tests.Editor
 {
     // Animator controllers built in memory. Destroy them in the test's tear-down.
     static class TestControllers

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor.Tests
+namespace Strawhenge.Common.Unity.Tests.Editor
 {
     [Serializable]
     public class MigrationTestInnerFields

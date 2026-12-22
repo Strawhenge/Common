@@ -1,11 +1,11 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 using Strawhenge.Common.Unity.Editor.Helpers;
-using System.Collections.Generic;
 using UnityEditor.Animations;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Strawhenge.Common.Unity.Editor.Tests
+namespace Strawhenge.Common.Unity.Tests.Editor
 {
     public class GetLayersContainingTests
     {

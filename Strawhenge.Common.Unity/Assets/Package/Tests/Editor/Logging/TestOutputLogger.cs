@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using Strawhenge.Common.Logging;
 
-namespace Strawhenge.Common.Unity.Editor.Tests
+namespace Strawhenge.Common.Unity.Tests.Editor
 {
     /// <summary>
     /// Writes log messages to the current test's output instead of the Console, and keeps them for assertions.

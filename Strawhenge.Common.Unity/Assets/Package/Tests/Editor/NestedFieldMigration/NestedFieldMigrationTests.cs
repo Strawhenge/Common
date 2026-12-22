@@ -1,9 +1,10 @@
-using NUnit.Framework;
 using System.Linq;
 using System.Reflection;
+using NUnit.Framework;
+using Strawhenge.Common.Unity.Editor;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor.Tests
+namespace Strawhenge.Common.Unity.Tests.Editor
 {
     public class NestedFieldMigrationTests
     {
