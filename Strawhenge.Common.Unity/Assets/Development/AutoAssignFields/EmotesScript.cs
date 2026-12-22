@@ -1,6 +1,7 @@
+using Strawhenge.Common.Unity;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity
+namespace Development.AutoAssignFields
 {
     public class EmotesScript : MonoBehaviour
     {

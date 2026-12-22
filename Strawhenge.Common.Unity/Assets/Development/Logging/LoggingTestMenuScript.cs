@@ -2,7 +2,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Strawhenge.Common.Unity
+namespace Development.Logging
 {
     public class LoggingTestMenuScript : MonoBehaviour
     {

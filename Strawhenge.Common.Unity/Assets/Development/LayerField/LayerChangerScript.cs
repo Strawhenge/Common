@@ -1,12 +1,15 @@
 using Strawhenge.Common.Unity.Serialization;
 using UnityEngine;
 
-public class LayerChangerScript : MonoBehaviour
+namespace Development.LayerField
 {
-    [SerializeField] Layer _layer;
-
-    void Update()
+    public class LayerChangerScript : MonoBehaviour
     {
-        gameObject.layer = _layer.Value;
+        [SerializeField] Layer _layer;
+
+        void Update()
+        {
+            gameObject.layer = _layer.Value;
+        }
     }
 }

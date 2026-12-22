@@ -1,12 +1,11 @@
-using Strawhenge.Common.Unity.Serialization;
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Strawhenge.Common.Unity
+namespace Development.NavMeshAreaMask
 {
     public class SetNavMeshAreaMaskScript : MonoBehaviour
     {
-        [SerializeField] NavMeshAreaMask _areaMask;
+        [SerializeField] Strawhenge.Common.Unity.Serialization.NavMeshAreaMask _areaMask;
 
         NavMeshAgent _navMeshAgent;
 

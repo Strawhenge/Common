@@ -2,25 +2,28 @@ using Strawhenge.Common.Unity;
 using Strawhenge.Common.Unity.Events;
 using UnityEngine;
 
-public class SampleEvents : MonoBehaviour
+namespace Development.Events
 {
-    [SerializeField] bool _invokeEventsOnStart;
-    [SerializeField] EventScriptableObject[] _events;
-    [SerializeField] EventContainer[] _eventContainers;
-
-    [ContextMenu("Invoke Events")]
-    public void InvokeEvents()
+    public class SampleEvents : MonoBehaviour
     {
-        foreach (var @event in _events)
-            @event.Invoke(gameObject);
+        [SerializeField] bool _invokeEventsOnStart;
+        [SerializeField] EventScriptableObject[] _events;
+        [SerializeField] EventContainer[] _eventContainers;
 
-        foreach (var eventContainer in _eventContainers)
-            eventContainer.Invoke(gameObject);
-    }
+        [ContextMenu("Invoke Events")]
+        public void InvokeEvents()
+        {
+            foreach (var @event in _events)
+                @event.Invoke(gameObject);
 
-    void Start()
-    {
-        if (_invokeEventsOnStart)
-            InvokeEvents();
+            foreach (var eventContainer in _eventContainers)
+                eventContainer.Invoke(gameObject);
+        }
+
+        void Start()
+        {
+            if (_invokeEventsOnStart)
+                InvokeEvents();
+        }
     }
 }

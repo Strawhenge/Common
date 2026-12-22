@@ -1,9 +1,10 @@
 using System;
+using Strawhenge.Common.Unity;
 using UnityEngine;
 using ILogger = Strawhenge.Common.Logging.ILogger;
 using Object = UnityEngine.Object;
 
-namespace Strawhenge.Common.Unity
+namespace Development.Logging
 {
     public class LoggingTestScript : MonoBehaviour
     {

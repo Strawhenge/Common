@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity
+namespace Development.Serialization
 {
     public class SampleScript : MonoBehaviour
     {

@@ -1,12 +1,15 @@
 using Strawhenge.Common.Unity.Serialization;
 using UnityEngine;
 
-public class DataContainer : MonoBehaviour
+namespace Development.Serialization
 {
-    [SerializeField] SerializedSource<IData, SerializedData, DataScriptableObject> _data;
-    [SerializeField] SerializedSource<IData, SerializedData, FlattenedDataScriptableObject> _flattenedData;
+    public class DataContainer : MonoBehaviour
+    {
+        [SerializeField] SerializedSource<IData, SerializedData, DataScriptableObject> _data;
+        [SerializeField] SerializedSource<IData, SerializedData, FlattenedDataScriptableObject> _flattenedData;
 
-    public IData Data => _data.GetValue();
+        public IData Data => _data.GetValue();
 
-    public IData FlattenedData => _flattenedData.GetValue();
+        public IData FlattenedData => _flattenedData.GetValue();
+    }
 }

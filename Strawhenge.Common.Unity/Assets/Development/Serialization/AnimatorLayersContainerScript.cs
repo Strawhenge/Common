@@ -1,7 +1,7 @@
 using Strawhenge.Common.Unity.Serialization;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity
+namespace Development.Serialization
 {
     public class AnimatorLayersContainerScript : MonoBehaviour
     {
