@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Development.Serialization
 {
-    public class DataContainer : MonoBehaviour
+    public class DataContainerScript : MonoBehaviour
     {
         [SerializeField] SerializedSource<IData, SerializedData, DataScriptableObject> _data;
         [SerializeField] SerializedSource<IData, SerializedData, FlattenedDataScriptableObject> _flattenedData;
