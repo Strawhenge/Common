@@ -1,6 +1,6 @@
 ﻿using Strawhenge.Common.Collections;
 
-namespace Strawhenge.Common.Tests.CycleTests
+namespace Strawhenge.Common.Tests.Cycle.TestCases
 {
     public class Three_items_after_previous<T> : BaseCycleTestCase<T>
     {

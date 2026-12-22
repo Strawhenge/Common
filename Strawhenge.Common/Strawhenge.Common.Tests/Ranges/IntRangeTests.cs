@@ -1,7 +1,7 @@
 using Strawhenge.Common.Ranges;
 using Xunit;
 
-namespace Strawhenge.Common.Tests.RangeTests
+namespace Strawhenge.Common.Tests.Ranges
 {
     public class IntRangeTests
     {

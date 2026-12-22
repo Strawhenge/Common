@@ -1,8 +1,9 @@
 using System.Linq;
 using Strawhenge.Common.Collections;
+using Strawhenge.Common.Extensions;
 using Xunit;
 
-namespace Strawhenge.Common.Tests
+namespace Strawhenge.Common.Tests.CycleList
 {
     public class CycleListTests
     {

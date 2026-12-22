@@ -1,6 +1,6 @@
 using System.Linq;
 
-namespace Strawhenge.Common.Updateables
+namespace Strawhenge.Common.Updateables.Bool
 {
     public static class UpdateableBoolExtensions
     {

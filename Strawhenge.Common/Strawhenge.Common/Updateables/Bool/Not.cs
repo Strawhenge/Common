@@ -1,4 +1,4 @@
-namespace Strawhenge.Common.Updateables
+namespace Strawhenge.Common.Updateables.Bool
 {
     sealed class Not : Updateable<bool>
     {

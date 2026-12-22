@@ -1,7 +1,7 @@
 using System;
 using Strawhenge.Common.Collections;
 
-namespace Strawhenge.Common.Tests.CycleTests
+namespace Strawhenge.Common.Tests.Cycle
 {
     public abstract class BaseCycleTestCase<T>
     {

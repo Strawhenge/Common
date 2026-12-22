@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Strawhenge.Common
+namespace Strawhenge.Common.Extensions
 {
     public static class DictionaryExtensions
     {

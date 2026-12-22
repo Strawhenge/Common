@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Strawhenge.Common.Updateables
+namespace Strawhenge.Common.Updateables.Bool
 {
     sealed class Or : Updateable<bool>
     {

@@ -1,6 +1,6 @@
 ﻿using Strawhenge.Common.Collections;
 
-namespace Strawhenge.Common.Tests.CycleTests
+namespace Strawhenge.Common.Tests.Cycle.TestCases
 {
     public class Single_item_without_moving<T> : BaseCycleTestCase<T>
     {

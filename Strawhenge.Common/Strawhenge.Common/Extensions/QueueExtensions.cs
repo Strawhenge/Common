@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Strawhenge.Common
+namespace Strawhenge.Common.Extensions
 {
     public static class QueueExtensions
     {

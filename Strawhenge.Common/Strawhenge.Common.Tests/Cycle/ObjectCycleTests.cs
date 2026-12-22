@@ -2,9 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Strawhenge.Common.Collections;
+using Strawhenge.Common.Tests.Cycle.TestCases;
 using Xunit;
 
-namespace Strawhenge.Common.Tests.CycleTests
+namespace Strawhenge.Common.Tests.Cycle
 {
     public class ObjectCycleTests : BaseCycleTests<object>
     {

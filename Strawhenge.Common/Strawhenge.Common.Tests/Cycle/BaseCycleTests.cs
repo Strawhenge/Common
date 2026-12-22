@@ -2,7 +2,7 @@ using System;
 using Strawhenge.Common.Collections;
 using Xunit;
 
-namespace Strawhenge.Common.Tests.CycleTests
+namespace Strawhenge.Common.Tests.Cycle
 {
     public class BaseCycleTests<T>
     {

@@ -4,7 +4,7 @@ using System.Linq;
 using Strawhenge.Common.Logging.Files;
 using Xunit;
 
-namespace Strawhenge.Common.Tests.Logging.Files
+namespace Strawhenge.Common.Tests.Logging
 {
     public class LogFileRotationTests : IDisposable
     {

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Strawhenge.Common.Extensions;
 using Xunit;
 
 namespace Strawhenge.Common.Tests.Extensions
