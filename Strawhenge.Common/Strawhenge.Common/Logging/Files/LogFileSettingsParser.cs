@@ -38,7 +38,7 @@ namespace Strawhenge.Common.Logging.Files
         public static LogFileSettingsParseResult Parse(string text)
         {
             var parser = new Parser();
-            parser.Parse(text ?? string.Empty);
+            parser.ParseText(text ?? string.Empty);
             return parser.CreateResult();
         }
 
@@ -60,7 +60,7 @@ namespace Strawhenge.Common.Logging.Files
             bool _skipSection;
             int _lineNumber;
 
-            public void Parse(string text)
+            public void ParseText(string text)
             {
                 var lines = text.Split(new[] { "\r\n", "\n", "\r" }, StringSplitOptions.None);
 

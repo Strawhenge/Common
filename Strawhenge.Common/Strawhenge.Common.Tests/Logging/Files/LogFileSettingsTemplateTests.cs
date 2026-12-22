@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using FunctionalUtilities;
 using Strawhenge.Common.Logging;
 using Strawhenge.Common.Logging.Files;
 using Xunit;
