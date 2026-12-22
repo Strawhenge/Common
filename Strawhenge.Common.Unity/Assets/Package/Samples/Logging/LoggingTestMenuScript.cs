@@ -100,27 +100,27 @@ namespace Strawhenge.Common.Unity
             switch (LoggerTypes[_loggerTypeSelect.value])
             {
                 case GlobalUnityLogger:
-                    _loggingTest.GlobalUnityLogger(type, _messageTextbox.text);
+                    _loggingTest.LogWithGlobalUnityLogger(type, _messageTextbox.text);
                     break;
 
                 case LoggerScriptWithSettings:
-                    _loggingTest.LoggerScript(type, _messageTextbox.text, withSettings: true);
+                    _loggingTest.LogWithLoggerScript(type, _messageTextbox.text, withSettings: true);
                     break;
 
                 case LoggerScriptWithoutSettings:
-                    _loggingTest.LoggerScript(type, _messageTextbox.text, withSettings: false);
+                    _loggingTest.LogWithLoggerScript(type, _messageTextbox.text, withSettings: false);
                     break;
 
                 case UnityLoggerInstance:
-                    _loggingTest.UnityLoggerInstance(type, _messageTextbox.text);
+                    _loggingTest.LogWithUnityLoggerInstance(type, _messageTextbox.text);
                     break;
 
                 case DebugLogWithContext:
-                    _loggingTest.DebugLog(type, _messageTextbox.text, withContext: true);
+                    _loggingTest.LogWithDebugLog(type, _messageTextbox.text, withContext: true);
                     break;
 
                 case DebugLogWithoutContext:
-                    _loggingTest.DebugLog(type, _messageTextbox.text, withContext: false);
+                    _loggingTest.LogWithDebugLog(type, _messageTextbox.text, withContext: false);
                     break;
             }
         }
