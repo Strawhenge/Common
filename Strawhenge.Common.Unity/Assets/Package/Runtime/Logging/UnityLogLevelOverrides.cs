@@ -15,7 +15,7 @@ namespace Strawhenge.Common.Unity
 
         public static LogLevelOverrides Current => _current;
 
-        public static void Configure(LogLevelOverrides overrides)
+        internal static void Configure(LogLevelOverrides overrides)
         {
             if (overrides == null)
             {
