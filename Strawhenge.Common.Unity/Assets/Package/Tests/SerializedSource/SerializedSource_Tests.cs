@@ -1,9 +1,9 @@
-﻿using NUnit.Framework;
-using System;
+﻿using System;
+using NUnit.Framework;
 using Strawhenge.Common.Unity.Serialization.SerializedSource;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Tests
+namespace Strawhenge.Common.Unity.Tests.SerializedSource
 {
     public partial class SerializedSourceTests
     {

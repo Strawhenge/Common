@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Strawhenge.Common.Unity.Tests
+namespace Strawhenge.Common.Unity.Tests.SerializedSource
 {
     public partial class SerializedSourceTests
     {

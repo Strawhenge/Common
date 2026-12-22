@@ -1,5 +1,5 @@
-﻿using NUnit.Framework;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using NUnit.Framework;
 using Strawhenge.Common.Unity.Serialization.ValueToggle;
 
 namespace Strawhenge.Common.Unity.Tests.ValueToggle
