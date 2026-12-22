@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Serialization
+namespace Strawhenge.Common.Unity.Serialization.ValueToggle
 {
     [Serializable]
     public partial class ValueToggle<T> where T : struct

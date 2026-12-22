@@ -4,7 +4,7 @@ using UnityEngine;
 using ILogger = Strawhenge.Common.Logging.ILogger;
 using Object = UnityEngine.Object;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Logging
 {
     /// <summary>
     /// Logs to Unity as uncategorized, the same as a direct Debug call:

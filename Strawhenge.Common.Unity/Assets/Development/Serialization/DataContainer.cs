@@ -1,4 +1,4 @@
-using Strawhenge.Common.Unity.Serialization;
+using Strawhenge.Common.Unity.Serialization.SerializedSource;
 using UnityEngine;
 
 namespace Development.Serialization

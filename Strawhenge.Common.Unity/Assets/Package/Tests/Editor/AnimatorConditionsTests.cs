@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using Strawhenge.Common.Unity.Editor.Helpers;
+using Strawhenge.Common.Unity.Animation;
 using UnityEditor.Animations;
 using Object = UnityEngine.Object;
 

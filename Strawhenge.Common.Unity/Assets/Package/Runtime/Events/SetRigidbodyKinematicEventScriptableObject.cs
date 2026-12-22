@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Strawhenge.Common.Unity.ScriptableObjects
+namespace Strawhenge.Common.Unity.Events
 {
     [CreateAssetMenu(menuName = "Strawhenge/Common/Events/SetRigidbodyKinematic")]
     public class SetRigidbodyKinematicEventScriptableObject : EventScriptableObject

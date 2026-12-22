@@ -2,7 +2,7 @@ using System;
 using Strawhenge.Common.Ranges;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Serialization
+namespace Strawhenge.Common.Unity.Serialization.SerializedFloatRange
 {
     // An inclusive min-max range, serialized in place. A struct, so reading or checking it never allocates.
     // A range with max less than min contains nothing (the inspector warns about it).

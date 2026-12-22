@@ -1,7 +1,7 @@
 using Strawhenge.Common.Logging;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Logging
 {
     [CreateAssetMenu(menuName = "Strawhenge/Common/Log Settings")]
     public class LogSettingsScriptableObject : ScriptableObject

@@ -4,7 +4,7 @@ using UnityEngine;
 using ILogger = Strawhenge.Common.Logging.ILogger;
 using Object = UnityEngine.Object;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Logging
 {
     /// <summary>
     /// Logs to Unity at a category's log level. Messages are marked as categorized,

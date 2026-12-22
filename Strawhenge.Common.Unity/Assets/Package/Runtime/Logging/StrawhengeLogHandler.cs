@@ -4,7 +4,7 @@ using Strawhenge.Common.Logging;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Logging
 {
     /// <summary>
     /// Wraps Unity's log handler. Optionally adds "[context][type] " to messages, and drops uncategorized messages

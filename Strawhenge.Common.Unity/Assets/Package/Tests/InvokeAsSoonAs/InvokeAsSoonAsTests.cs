@@ -1,4 +1,5 @@
 using System.Collections;
+using Strawhenge.Common.Unity.Extensions;
 using UnityEngine;
 using UnityEngine.TestTools;
 using Assert = UnityEngine.Assertions.Assert;

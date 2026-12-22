@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Dtos
 {
     public struct PositionAndRotation
     {

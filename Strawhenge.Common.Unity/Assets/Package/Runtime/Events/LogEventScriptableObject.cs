@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Events
 {
     [CreateAssetMenu(menuName = "Strawhenge/Common/Events/Log")]
     public class LogEventScriptableObject : EventScriptableObject

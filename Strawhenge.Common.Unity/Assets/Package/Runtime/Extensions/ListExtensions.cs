@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Extensions
 {
     public static class ListExtensions
     {

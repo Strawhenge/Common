@@ -8,7 +8,7 @@ using Strawhenge.Common.Logging;
 using Strawhenge.Common.Logging.Files;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Logging
 {
     /// <summary>
     /// Sets up logging for a game. Nothing here runs unless <see cref="Configure"/> is called;

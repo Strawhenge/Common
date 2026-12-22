@@ -1,7 +1,7 @@
 using UnityEngine;
 using ILogger = Strawhenge.Common.Logging.ILogger;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Logging
 {
     public class LoggerScript : MonoBehaviour
     {

@@ -1,4 +1,4 @@
-namespace Strawhenge.Common.Unity.Serialization
+namespace Strawhenge.Common.Unity.Serialization.SerializedFloatRange
 {
     public partial struct SerializedFloatRange
     {

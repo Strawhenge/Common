@@ -3,7 +3,7 @@ using Strawhenge.Common.Logging;
 using Strawhenge.Common.Logging.Files;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Logging
 {
     /// <summary>
     /// The log level overrides used by <see cref="LoggerScript"/>, <see cref="GlobalUnityLogger"/> and uncategorized messages.

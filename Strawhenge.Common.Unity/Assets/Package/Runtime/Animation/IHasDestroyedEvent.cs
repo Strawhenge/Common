@@ -1,6 +1,6 @@
 using System;
 
-namespace Strawhenge.Common.Unity.AnimatorBehaviours
+namespace Strawhenge.Common.Unity.Animation
 {
     [Obsolete]
     public interface IHasDestroyedEvent

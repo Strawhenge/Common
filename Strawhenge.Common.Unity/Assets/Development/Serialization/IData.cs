@@ -1,4 +1,4 @@
-using Strawhenge.Common.Unity.Serialization;
+using Strawhenge.Common.Unity.Serialization.SerializedFloatRange;
 using UnityEngine;
 
 namespace Development.Serialization

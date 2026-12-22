@@ -2,7 +2,7 @@ using FunctionalUtilities;
 using Strawhenge.Common.Logging;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Logging
 {
     static class UnityLogFormat
     {

@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Strawhenge.Common.Unity.Serialization;
+using Strawhenge.Common.Unity.Serialization.SerializedList;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;

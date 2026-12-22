@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using NUnit.Framework;
+using Strawhenge.Common.Unity.Extensions;
 using UnityEngine;
 
 namespace Strawhenge.Common.Unity.Tests

@@ -1,3 +1,4 @@
+using Strawhenge.Common.Unity.Animation;
 using UnityEngine;
 
 namespace Strawhenge.Common.Unity.Editor.Helpers

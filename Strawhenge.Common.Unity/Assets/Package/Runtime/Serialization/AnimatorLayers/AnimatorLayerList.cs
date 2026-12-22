@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Serialization
+namespace Strawhenge.Common.Unity.Serialization.AnimatorLayers
 {
     [Serializable]
     public class AnimatorLayerList : IAnimatorLayerList

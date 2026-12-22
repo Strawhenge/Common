@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.AI;
 
-namespace Strawhenge.Common.Unity.ScriptableObjects
+namespace Strawhenge.Common.Unity.Events
 {
     [CreateAssetMenu(menuName = "Strawhenge/Common/Events/DisableComponents/NavMeshObstacle")]
     public class DisableNavMeshObstacleScriptableObject : EventScriptableObject

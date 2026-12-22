@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Strawhenge.Common.Unity.Animation;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;

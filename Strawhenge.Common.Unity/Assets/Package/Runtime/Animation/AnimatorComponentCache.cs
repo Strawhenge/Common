@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.AnimatorBehaviours
+namespace Strawhenge.Common.Unity.Animation
 {
     /// <summary>
     /// Lets a StateMachineBehaviour find a component on its Animator's GameObject, through the Animator each

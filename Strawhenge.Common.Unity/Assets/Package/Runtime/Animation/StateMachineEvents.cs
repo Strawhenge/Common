@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.AnimatorBehaviours
+namespace Strawhenge.Common.Unity.Animation
 {
     /// <summary>
     /// Handles resubscribing to StateMachineBehaviour events when animator is reloaded.

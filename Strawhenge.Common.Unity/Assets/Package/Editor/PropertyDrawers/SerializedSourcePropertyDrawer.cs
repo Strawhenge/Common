@@ -1,7 +1,7 @@
+using Strawhenge.Common.Unity.Serialization.SerializedSource;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
-using Strawhenge.Common.Unity.Serialization;
 
 namespace Strawhenge.Common.Unity.Editor
 {

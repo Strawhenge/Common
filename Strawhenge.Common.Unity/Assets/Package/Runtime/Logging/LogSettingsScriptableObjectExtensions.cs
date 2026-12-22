@@ -1,7 +1,7 @@
 using System;
 using Strawhenge.Common.Logging;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Logging
 {
     public static class LogSettingsScriptableObjectExtensions
     {

@@ -1,6 +1,7 @@
+using Strawhenge.Common.Unity.Animation;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity
+namespace Strawhenge.Common.Unity.Extensions
 {
     public static class AnimatorExtensions
     {

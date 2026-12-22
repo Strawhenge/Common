@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Strawhenge.Common.Unity.Serialization
+namespace Strawhenge.Common.Unity.Serialization.AnimatorLayers
 {
     public interface IAnimatorLayerList
     {

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using Strawhenge.Common.Logging;
+using Strawhenge.Common.Unity.Logging;
 using UnityEngine;
 using Object = UnityEngine.Object;
 

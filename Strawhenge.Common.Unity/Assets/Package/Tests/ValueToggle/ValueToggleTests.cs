@@ -1,6 +1,6 @@
 ﻿using NUnit.Framework;
-using Strawhenge.Common.Unity.Serialization;
 using System.Collections.Generic;
+using Strawhenge.Common.Unity.Serialization.ValueToggle;
 
 namespace Strawhenge.Common.Unity.Tests.ValueToggle
 {

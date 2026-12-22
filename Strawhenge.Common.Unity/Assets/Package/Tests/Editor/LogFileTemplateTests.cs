@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using Strawhenge.Common.Unity.Editor.Logging;
+using Strawhenge.Common.Unity.Logging;
 using UnityEditor;
 
 namespace Strawhenge.Common.Unity.Editor.Tests

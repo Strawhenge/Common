@@ -3,6 +3,7 @@ using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using Strawhenge.Common.Logging.Files;
+using Strawhenge.Common.Unity.Logging;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using ILogger = Strawhenge.Common.Logging.ILogger;

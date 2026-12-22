@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Serialization
+namespace Strawhenge.Common.Unity.Serialization.SerializedSource
 {
     [Serializable]
     public partial class SerializedSource<T, TSerialized, TScriptableObject>

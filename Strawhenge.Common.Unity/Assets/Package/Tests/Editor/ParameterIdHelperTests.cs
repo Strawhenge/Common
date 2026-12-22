@@ -2,6 +2,7 @@ using NUnit.Framework;
 using Strawhenge.Common.Unity.Editor.Helpers;
 using System;
 using System.Linq;
+using Strawhenge.Common.Unity.Animation;
 using UnityEditor.Animations;
 using Object = UnityEngine.Object;
 

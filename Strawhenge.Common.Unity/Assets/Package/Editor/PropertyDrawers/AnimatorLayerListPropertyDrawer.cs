@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Strawhenge.Common.Unity.Serialization;
+using Strawhenge.Common.Unity.Serialization.AnimatorLayers;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;

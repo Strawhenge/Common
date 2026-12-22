@@ -1,3 +1,4 @@
+using Strawhenge.Common.Unity.Animation;
 using UnityEditor.Animations;
 using UnityEngine;
 
