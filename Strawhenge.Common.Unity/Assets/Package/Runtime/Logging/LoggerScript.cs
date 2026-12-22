@@ -21,9 +21,7 @@ namespace Strawhenge.Common.Unity
         {
             return new LogLevelsDecorator(
                 innerLogger: new UnityLogger(gameObject),
-                getLogLevel: () => _settings != null
-                    ? _settings.LogLevel
-                    : LogLevel.All);
+                getLogLevel: _settings.CreateGetLogLevel());
         }
     }
 }
