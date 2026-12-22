@@ -8,8 +8,8 @@ namespace Strawhenge.Common.Unity
         static void Initialize()
         {
             LoggingSetup.Configure(
-                globalSettingResourcePath: "ScriptableObjects/Global",
-                uncategorizedSettingResourcePath: "ScriptableObjects/Uncategorized",
+                globalSettingResourcePath: "Global",
+                uncategorizedSettingResourcePath: "Uncategorized",
                 enableBuildFileLogs: true);
         }
     }
