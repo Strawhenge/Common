@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using Strawhenge.Common.Logging;
 using UnityEngine;
 using ILogger = Strawhenge.Common.Logging.ILogger;
@@ -13,6 +14,7 @@ namespace Strawhenge.Common.Unity
         public const string Category = "Global";
 
         static Func<LogLevel> _getLogLevel = () => LogLevel.All;
+        static int _categoryReported;
 
         public static void Configure(Func<LogLevel> getLogLevel)
         {
@@ -27,7 +29,15 @@ namespace Strawhenge.Common.Unity
 
         public static ILogger Instance { get; } = new LogLevelsDecorator(new GlobalUnityLogger(), GetLogLevel);
 
-        static LogLevel GetLogLevel() => UnityLogLevelOverrides.Current.GetCategoryLogLevel(Category, _getLogLevel());
+        static LogLevel GetLogLevel()
+        {
+            var configured = _getLogLevel();
+
+            if (Interlocked.Exchange(ref _categoryReported, 1) == 0)
+                UnityLogLevelOverrides.ReportCategoryUsed(Category, configured);
+
+            return UnityLogLevelOverrides.Current.GetCategoryLogLevel(Category, configured);
+        }
 
         GlobalUnityLogger()
         {
@@ -37,22 +47,22 @@ namespace Strawhenge.Common.Unity
 
         public void LogInformation(string message)
         {
-            Debug.Log(message);
+            CategorizedLog.Log(LogType.Log, message, null);
         }
 
         public void LogWarning(string message)
         {
-            Debug.LogWarning(message);
+            CategorizedLog.Log(LogType.Warning, message, null);
         }
 
         public void LogError(string message)
         {
-            Debug.LogError(message);
+            CategorizedLog.Log(LogType.Error, message, null);
         }
 
         public void LogException(Exception exception)
         {
-            Debug.LogException(exception);
+            CategorizedLog.LogException(exception, null);
         }
     }
 }

@@ -1,3 +1,5 @@
+using System;
+using Strawhenge.Common.Logging;
 using Strawhenge.Common.Logging.Files;
 using UnityEngine;
 
@@ -23,5 +25,14 @@ namespace Strawhenge.Common.Unity
 
             _current = overrides;
         }
+
+        /// <summary>
+        /// Raised when a logger for a category is created, with the level configured in the game.
+        /// The log file uses this to record each category's levels.
+        /// </summary>
+        internal static event Action<string, LogLevel> CategoryUsed;
+
+        internal static void ReportCategoryUsed(string category, LogLevel configured) =>
+            CategoryUsed?.Invoke(category, configured);
     }
 }

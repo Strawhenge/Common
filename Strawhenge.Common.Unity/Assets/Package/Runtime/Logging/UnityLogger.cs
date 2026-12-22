@@ -19,22 +19,22 @@ namespace Strawhenge.Common.Unity
 
         public void LogInformation(string message)
         {
-            Debug.Log(message, _context);
+            CategorizedLog.Log(LogType.Log, message, _context);
         }
 
         public void LogWarning(string message)
         {
-            Debug.LogWarning(message, _context);
+            CategorizedLog.Log(LogType.Warning, message, _context);
         }
 
         public void LogError(string message)
         {
-            Debug.LogError(message, _context);
+            CategorizedLog.Log(LogType.Error, message, _context);
         }
 
         public void LogException(Exception exception)
         {
-            Debug.LogException(exception, _context);
+            CategorizedLog.LogException(exception, _context);
         }
     }
 }
