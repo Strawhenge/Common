@@ -15,9 +15,9 @@ namespace Strawhenge.Common.Unity
             if (settings == null)
                 return () => UnityLogLevelOverrides.Current.GetDefaultLogLevel(LogLevel.All);
 
-            var category = settings.Category;
-
-            return () => UnityLogLevelOverrides.Current.GetCategoryLogLevel(category, settings.LogLevel);
+            return () => UnityLogLevelOverrides.Current.GetCategoryLogLevel(
+                settings.Category,
+                settings.LogLevel);
         }
     }
 }
