@@ -31,14 +31,6 @@ namespace Strawhenge.Common.Logging.Files
         }
 
         /// <summary>
-        /// [Levels] Default, otherwise <paramref name="configured"/>. For loggers without a category.
-        /// </summary>
-        public LogLevel GetDefaultLogLevel(LogLevel configured) =>
-            _settings.Enabled
-                ? _settings.DefaultLogLevel ?? configured
-                : configured;
-
-        /// <summary>
         /// [Levels] Uncategorized, otherwise <paramref name="configured"/>.
         /// For messages that don't come through <see cref="ILogger"/>, such as direct Debug.Log calls.
         /// </summary>

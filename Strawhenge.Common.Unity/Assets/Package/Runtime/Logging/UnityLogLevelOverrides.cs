@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Strawhenge.Common.Unity
 {
     /// <summary>
-    /// The log level overrides used by <see cref="LoggerScript"/> and <see cref="GlobalUnityLogger"/>.
+    /// The log level overrides used by <see cref="LoggerScript"/>, <see cref="GlobalUnityLogger"/> and uncategorized messages.
     /// None until configured, so the levels set in the game are used.
     /// </summary>
     public static class UnityLogLevelOverrides

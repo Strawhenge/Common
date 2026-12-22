@@ -47,8 +47,8 @@ namespace Strawhenge.Common.Unity
         /// Sets up logging. Call it once, as early as possible; the example above runs it before the first scene loads.
         /// <list type="bullet">
         /// <item>Applies the global settings' level to <see cref="GlobalUnityLogger"/>.</item>
-        /// <item>Drops direct Debug calls (uncategorized messages) below the uncategorized settings' level,
-        /// in the editor and in builds. Exceptions are never dropped.</item>
+        /// <item>Drops uncategorized messages (direct Debug calls, <see cref="UnityLogger"/>, and <see cref="LoggerScript"/>s
+        /// without settings) below the uncategorized settings' level, in the editor and in builds. Exceptions are never dropped.</item>
         /// <item>In builds, adds "[context (instance ID)][type] " to each message in Player.log.</item>
         /// <item>In builds, if <paramref name="enableBuildFileLogs"/> is true and logging.ini next to the executable
         /// sets Enabled = true, applies its log levels and writes every message to a log file.</item>
@@ -111,6 +111,12 @@ namespace Strawhenge.Common.Unity
                 getUncategorizedLogLevel: GetUncategorizedLogLevel,
                 addPrefixes: !Application.isEditor);
         }
+
+        /// <summary>
+        /// The log level for uncategorized messages: direct Debug calls, <see cref="UnityLogger"/>,
+        /// and <see cref="LoggerScript"/>s without settings. <see cref="LogLevel.All"/> until configured.
+        /// </summary>
+        public static LogLevel UncategorizedLogLevel => GetUncategorizedLogLevel();
 
         static LogLevel GetUncategorizedLogLevel() =>
             UnityLogLevelOverrides.Current.GetUncategorizedLogLevel(_getConfiguredUncategorizedLogLevel());

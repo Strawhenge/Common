@@ -34,22 +34,6 @@ namespace Strawhenge.Common.Tests.Logging.Files
         }
 
         [Fact]
-        public void Should_use_default_for_logger_without_category()
-        {
-            var overrides = Create("[Levels]\nDefault = Warning\n[Categories]\nPlayer = Error");
-
-            Assert.Equal(LogLevel.Warning, overrides.GetDefaultLogLevel(Configured));
-        }
-
-        [Fact]
-        public void Should_use_configured_level_for_logger_without_category_when_there_is_no_default()
-        {
-            var overrides = Create("[Categories]\nPlayer = Error");
-
-            Assert.Equal(Configured, overrides.GetDefaultLogLevel(Configured));
-        }
-
-        [Fact]
         public void Should_throw_when_category_is_null()
         {
             var overrides = Create("[Levels]\nDefault = Warning");
@@ -98,7 +82,6 @@ namespace Strawhenge.Common.Tests.Logging.Files
 
             Assert.Equal(Configured, overrides.GetCategoryLogLevel("Player", Configured));
             Assert.Equal(Configured, overrides.GetCategoryLogLevel("Inventory", Configured));
-            Assert.Equal(Configured, overrides.GetDefaultLogLevel(Configured));
             Assert.Equal(Configured, overrides.GetUncategorizedLogLevel(Configured));
         }
 
@@ -106,7 +89,6 @@ namespace Strawhenge.Common.Tests.Logging.Files
         public void Should_use_configured_levels_when_there_are_no_overrides()
         {
             Assert.Equal(Configured, LogLevelOverrides.None.GetCategoryLogLevel("Player", Configured));
-            Assert.Equal(Configured, LogLevelOverrides.None.GetDefaultLogLevel(Configured));
             Assert.Equal(Configured, LogLevelOverrides.None.GetUncategorizedLogLevel(Configured));
         }
 

@@ -6,7 +6,10 @@ using ILogger = Strawhenge.Common.Logging.ILogger;
 
 namespace Strawhenge.Common.Unity
 {
-    public class GlobalUnityLogger : ILogger
+    /// <summary>
+    /// A logger for code without a game object, in the category <see cref="Category"/>.
+    /// </summary>
+    public static class GlobalUnityLogger
     {
         /// <summary>
         /// Name used for this logger in a log file's [Categories] section.
@@ -27,7 +30,7 @@ namespace Strawhenge.Common.Unity
             _getLogLevel = getLogLevel;
         }
 
-        public static ILogger Instance { get; } = new LogLevelsDecorator(new GlobalUnityLogger(), GetLogLevel);
+        public static ILogger Instance { get; } = new CategorizedUnityLogger(context: null, GetLogLevel);
 
         static LogLevel GetLogLevel()
         {
@@ -37,32 +40,6 @@ namespace Strawhenge.Common.Unity
                 UnityLogLevelOverrides.ReportCategoryUsed(Category, configured);
 
             return UnityLogLevelOverrides.Current.GetCategoryLogLevel(Category, configured);
-        }
-
-        GlobalUnityLogger()
-        {
-        }
-
-        public bool IsEnabled(LogLevel level) => true;
-
-        public void LogInformation(string message)
-        {
-            CategorizedLog.Log(LogType.Log, message, null);
-        }
-
-        public void LogWarning(string message)
-        {
-            CategorizedLog.Log(LogType.Warning, message, null);
-        }
-
-        public void LogError(string message)
-        {
-            CategorizedLog.Log(LogType.Error, message, null);
-        }
-
-        public void LogException(Exception exception)
-        {
-            CategorizedLog.LogException(exception, null);
         }
     }
 }

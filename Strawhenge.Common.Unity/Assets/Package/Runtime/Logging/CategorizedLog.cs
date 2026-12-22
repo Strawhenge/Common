@@ -5,7 +5,7 @@ using Object = UnityEngine.Object;
 namespace Strawhenge.Common.Unity
 {
     /// <summary>
-    /// Logs to Unity for messages that have already been through a category's log levels,
+    /// Logs to Unity for messages that have already been through a category's log level,
     /// so <see cref="StrawhengeLogHandler"/> doesn't filter them again as uncategorized.
     /// </summary>
     static class CategorizedLog
