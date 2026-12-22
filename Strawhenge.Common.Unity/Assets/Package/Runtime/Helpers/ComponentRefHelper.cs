@@ -119,7 +119,7 @@ namespace Strawhenge.Common.Unity.Helpers
         }
 
         public static bool EnsureCamera(
-            ref UnityEngine.Camera camera,
+            ref Camera camera,
             string fieldName,
             MonoBehaviour context,
             ILogger logger = null)
@@ -129,18 +129,18 @@ namespace Strawhenge.Common.Unity.Helpers
 
             LogWarning($"'{fieldName}' not set - locating in scene.", context, logger);
 
-            camera = UnityEngine.Camera.main;
+            camera = Camera.main;
 
             if (camera == null)
-                camera = Object.FindObjectOfType<UnityEngine.Camera>();
+                camera = Object.FindObjectOfType<Camera>();
 
             if (camera == null)
-                camera = Object.FindObjectOfType<UnityEngine.Camera>(includeInactive: true);
+                camera = Object.FindObjectOfType<Camera>(includeInactive: true);
 
             if (camera != null)
                 return true;
 
-            LogError($"'{nameof(UnityEngine.Camera)}' not found in scene.", context, logger);
+            LogError($"'{nameof(Camera)}' not found in scene.", context, logger);
             return false;
         }
 
