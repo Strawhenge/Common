@@ -2,11 +2,11 @@
 
 namespace Strawhenge.Common.Tests.CycleTests
 {
-    public class Cycle_TestCase3<T> : BaseCycleTestCase<T>
+    public class Single_item_after_previous<T> : BaseCycleTestCase<T>
     {
         readonly T _one;
 
-        public Cycle_TestCase3(T one)
+        public Single_item_after_previous(T one)
         {
             _one = one;
         }

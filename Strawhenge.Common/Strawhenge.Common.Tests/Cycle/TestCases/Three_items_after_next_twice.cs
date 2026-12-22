@@ -2,13 +2,13 @@
 
 namespace Strawhenge.Common.Tests.CycleTests
 {
-    public class Cycle_TestCase6<T> : BaseCycleTestCase<T>
+    public class Three_items_after_next_twice<T> : BaseCycleTestCase<T>
     {
         readonly T _one;
         readonly T _two;
         readonly T _three;
 
-        public Cycle_TestCase6(T one, T two, T three)
+        public Three_items_after_next_twice(T one, T two, T three)
         {
             _one = one;
             _two = two;
@@ -25,7 +25,8 @@ namespace Strawhenge.Common.Tests.CycleTests
 
         public override void PerformTest(Cycle<T> cycle)
         {
-            cycle.Previous();
+            cycle.Next();
+            cycle.Next();
         }
     }
 }

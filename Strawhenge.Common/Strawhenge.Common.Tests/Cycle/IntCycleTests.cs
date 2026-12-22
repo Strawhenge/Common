@@ -6,16 +6,16 @@ using Xunit;
 
 namespace Strawhenge.Common.Tests.CycleTests
 {
-    public class IntCycle_Tests : BaseCycleTests<int>
+    public class IntCycleTests : BaseCycleTests<int>
     {
         static readonly BaseCycleTestCase<int>[] TestCases = {
-            new Cycle_TestCase1<int>(0),
-            new Cycle_TestCase2<int>(0),
-            new Cycle_TestCase3<int>(0),
-            new Cycle_TestCase4<int>(0, 10, int.MaxValue),
-            new Cycle_TestCase5<int>(0, 10, int.MaxValue),
-            new Cycle_TestCase6<int>(0, 10, int.MaxValue),
-            new Cycle_TestCase7<int>(0, 10, int.MaxValue),
+            new Single_item_without_moving<int>(0),
+            new Single_item_after_next<int>(0),
+            new Single_item_after_previous<int>(0),
+            new Three_items_after_next<int>(0, 10, int.MaxValue),
+            new Three_items_after_next_twice<int>(0, 10, int.MaxValue),
+            new Three_items_after_previous<int>(0, 10, int.MaxValue),
+            new Three_items_after_previous_twice<int>(0, 10, int.MaxValue),
         };
 
         public static readonly IEnumerable<object[]> Current_TestData = TestCases.Select(x => x.CreateTestForCurrent());

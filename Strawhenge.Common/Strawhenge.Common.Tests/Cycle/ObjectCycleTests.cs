@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Strawhenge.Common.Tests.CycleTests
 {
-    public class ObjectCycle_Tests : BaseCycleTests<object>
+    public class ObjectCycleTests : BaseCycleTests<object>
     {
         static readonly object One = new object();
         static readonly object Two = "Two";
@@ -14,13 +14,13 @@ namespace Strawhenge.Common.Tests.CycleTests
 
         static readonly BaseCycleTestCase<object>[] TestCases =
         {
-            new Cycle_TestCase1<object>(One),
-            new Cycle_TestCase2<object>(One),
-            new Cycle_TestCase3<object>(One),
-            new Cycle_TestCase4<object>(One, Two, Three),
-            new Cycle_TestCase5<object>(One, Two, Three),
-            new Cycle_TestCase6<object>(One, Two, Three),
-            new Cycle_TestCase7<object>(One, Two, Three),
+            new Single_item_without_moving<object>(One),
+            new Single_item_after_next<object>(One),
+            new Single_item_after_previous<object>(One),
+            new Three_items_after_next<object>(One, Two, Three),
+            new Three_items_after_next_twice<object>(One, Two, Three),
+            new Three_items_after_previous<object>(One, Two, Three),
+            new Three_items_after_previous_twice<object>(One, Two, Three),
         };
 
         public static readonly IEnumerable<object[]> Current_TestData = TestCases.Select(x => x.CreateTestForCurrent());

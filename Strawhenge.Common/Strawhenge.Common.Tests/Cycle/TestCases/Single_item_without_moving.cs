@@ -2,11 +2,11 @@
 
 namespace Strawhenge.Common.Tests.CycleTests
 {
-    public class Cycle_TestCase2<T> : BaseCycleTestCase<T>
+    public class Single_item_without_moving<T> : BaseCycleTestCase<T>
     {
         readonly T _one;
 
-        public Cycle_TestCase2(T one)
+        public Single_item_without_moving(T one)
         {
             _one = one;
         }
@@ -21,7 +21,6 @@ namespace Strawhenge.Common.Tests.CycleTests
 
         public override void PerformTest(Cycle<T> cycle)
         {
-            cycle.Next();
         }
     }
 }
