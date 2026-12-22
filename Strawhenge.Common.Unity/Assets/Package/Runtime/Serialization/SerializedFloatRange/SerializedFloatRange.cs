@@ -22,26 +22,14 @@ namespace Strawhenge.Common.Unity.Serialization
 
         public float Max => _max;
 
-        [Obsolete("Throws when max is less than min. Use " + nameof(TryGetFloatRange) + ", or " +
-                  nameof(Min) + ", " + nameof(Max) + " and " + nameof(IsInRange) + ", which don't allocate.")]
-        public FloatRange Value => new(_min, _max);
-
         public bool IsInRange(float value) => value >= _min && value <= _max;
 
-        // A FloatRange snapshot of the current values (allocates). False when max is less than min,
-        // which FloatRange doesn't allow.
-        public bool TryGetFloatRange(out FloatRange range)
-        {
-            if (!FloatRange.IsValidRange(_min, _max))
-            {
-                range = null;
-                return false;
-            }
+        public FloatRange Value => new(RetrieveMin, RetrieveMax);
 
-            range = new FloatRange(_min, _max);
-            return true;
-        }
+        float RetrieveMin() => _min;
 
-        public override string ToString() => $"[{_min}, {_max}]";
+        float RetrieveMax() => _max;
+
+        public override string ToString() => $"{nameof(SerializedFloatRange)} [{_min} - {_max}]";
     }
 }
