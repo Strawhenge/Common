@@ -37,5 +37,7 @@ namespace Strawhenge.Common.Ranges
 
             return value;
         }
+
+        public override string ToString() => $"{GetType().Name} [{_getMin()} - {_getMax()}]";
     }
 }
