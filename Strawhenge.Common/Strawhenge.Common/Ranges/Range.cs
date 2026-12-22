@@ -6,18 +6,22 @@ namespace Strawhenge.Common.Ranges
     {
         public static bool IsValidRange(T min, T max) => max.CompareTo(min) >= 0;
 
-        protected Range(T min, T max)
-        {
-            if (!IsValidRange(min, max))
-                throw new ArgumentException($"'{nameof(max)}' cannot be smaller than '{nameof(min)}'", nameof(max));
+        readonly Func<T> _getMin;
+        readonly Func<T> _getMax;
 
-            Min = min;
-            Max = max;
+        protected Range(T min, T max) : this(() => min, () => max)
+        {
         }
 
-        public T Max { get; }
+        protected Range(Func<T> getMin, Func<T> getMax)
+        {
+            _getMin = getMin;
+            _getMax = getMax;
+        }
 
-        public T Min { get; }
+        public T Min => _getMin();
+
+        public T Max => _getMax();
 
         public bool IsInRange(T value) =>
             value.CompareTo(Min) >= 0 &&
