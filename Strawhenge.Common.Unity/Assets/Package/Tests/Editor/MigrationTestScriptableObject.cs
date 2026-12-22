@@ -6,6 +6,8 @@ namespace Strawhenge.Common.Unity.Editor.Tests
     // The old fields (all but _settings), and the nested object they're migrated into. The rest aren't nestable.
     public class MigrationTestScriptableObject : ScriptableObject
     {
+        // ReSharper disable NotAccessedField.Local
+        // These are all used by the tests via Unity's reflection'.
         [SerializeField] float _speed;
         [SerializeField] int[] _values;
         [SerializeField] MigrationTestReferencedScriptableObject _reference;
@@ -15,6 +17,7 @@ namespace Strawhenge.Common.Unity.Editor.Tests
         [SerializeField] MigrationTestReferencedScriptableObject _unityObject;
         [SerializeField] MigrationTestNestedFields[] _nestedArray;
         [NonSerialized] public MigrationTestNestedFields NotSerialized;
+        // ReSharper restore NotAccessedField.Local
 
         public float Speed => _speed;
 
