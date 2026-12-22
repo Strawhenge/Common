@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using Strawhenge.Common.Unity.Editor.Logging;
 using UnityEditor;
@@ -9,10 +10,13 @@ namespace Strawhenge.Common.Unity.Editor.Tests
     public class LogFileTemplateTests
     {
         string _directory;
+        TestOutputLogger _logger;
 
         [SetUp]
         public void SetUp()
         {
+            _logger = new TestOutputLogger();
+
             _directory = Path.Combine(Path.GetTempPath(), "LogFileTemplateTests", Guid.NewGuid().ToString());
             Directory.CreateDirectory(_directory);
         }
@@ -44,17 +48,18 @@ namespace Strawhenge.Common.Unity.Editor.Tests
         [Test]
         public void Should_write_template_with_logging_off()
         {
-            LogFileTemplate.WriteIfMissing(_directory);
+            WriteIfMissing();
 
             var text = File.ReadAllText(Path.Combine(_directory, LoggingSetup.ConfigFileName));
             StringAssert.Contains("Enabled = false", text);
+            StringAssert.StartsWith("[Information] Wrote logging.ini template", _logger.Messages.Single());
             StringAssert.Contains($"# {GlobalUnityLogger.Category} = All", text);
         }
 
         [Test]
         public void Should_leave_out_excluded_categories()
         {
-            LogFileTemplate.WriteIfMissing(_directory, GlobalUnityLogger.Category);
+            WriteIfMissing(GlobalUnityLogger.Category);
 
             var text = File.ReadAllText(Path.Combine(_directory, LoggingSetup.ConfigFileName));
             StringAssert.DoesNotContain($"# {GlobalUnityLogger.Category} = All", text);
@@ -66,10 +71,25 @@ namespace Strawhenge.Common.Unity.Editor.Tests
             var path = Path.Combine(_directory, LoggingSetup.ConfigFileName);
             File.WriteAllText(path, "Enabled = true");
 
-            LogFileTemplate.WriteIfMissing(_directory);
+            WriteIfMissing();
 
             Assert.AreEqual("Enabled = true", File.ReadAllText(path));
+            StringAssert.Contains("already exists", _logger.Messages.Single());
         }
+
+        [Test]
+        public void Should_warn_when_directory_does_not_exist()
+        {
+            var directory = Path.Combine(_directory, "Missing");
+
+            LogFileTemplate.WriteIfMissing(directory, new string[0], _logger);
+
+            Assert.IsFalse(Directory.Exists(directory));
+            StringAssert.StartsWith("[Warning]", _logger.Messages.Single());
+        }
+
+        void WriteIfMissing(params string[] excludedCategories) =>
+            LogFileTemplate.WriteIfMissing(_directory, excludedCategories, _logger);
 
         static string Normalize(string path) => path.Replace('\\', '/');
     }

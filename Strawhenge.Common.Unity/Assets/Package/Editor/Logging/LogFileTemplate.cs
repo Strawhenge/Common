@@ -1,10 +1,11 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using Strawhenge.Common.Logging.Files;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
-using UnityEngine;
+using ILogger = Strawhenge.Common.Logging.ILogger;
 
 namespace Strawhenge.Common.Unity.Editor.Logging
 {
@@ -12,6 +13,7 @@ namespace Strawhenge.Common.Unity.Editor.Logging
     /// Writes a logging.ini template next to a build, where <see cref="LoggingSetup"/> reads it.
     /// The template has logging off and lists the categories of every <see cref="LogSettingsScriptableObject"/>
     /// in the project, plus <see cref="GlobalUnityLogger.Category"/>. An existing logging.ini is never overwritten.
+    /// What it did is logged with <see cref="GlobalUnityLogger"/>.
     /// </summary>
     /// <example>
     /// // In an Editor folder.
@@ -37,14 +39,15 @@ namespace Strawhenge.Common.Unity.Editor.Logging
                 throw new ArgumentNullException(nameof(report));
 
             var platform = report.summary.platform;
+            var logger = GlobalUnityLogger.Instance;
 
             if (!TryGetGameDirectory(platform, report.summary.outputPath, out var gameDirectory))
             {
-                Debug.Log($"{LoggingSetup.ConfigFileName} not written: {platform} builds don't read it.");
+                logger.LogInformation($"{LoggingSetup.ConfigFileName} not written: {platform} builds don't read it.");
                 return;
             }
 
-            WriteIfMissing(gameDirectory, excludedCategories);
+            WriteIfMissing(gameDirectory, excludedCategories, logger);
         }
 
         /// <summary>
@@ -54,7 +57,14 @@ namespace Strawhenge.Common.Unity.Editor.Logging
         /// <param name="gameDirectory">The folder to write logging.ini to.</param>
         /// <param name="excludedCategories">Categories to leave out of the template, ignoring case,
         /// such as the name of the settings asset used for uncategorized messages.</param>
-        public static void WriteIfMissing(string gameDirectory, params string[] excludedCategories)
+        public static void WriteIfMissing(string gameDirectory, params string[] excludedCategories) =>
+            WriteIfMissing(gameDirectory, excludedCategories, GlobalUnityLogger.Instance);
+
+        /// <summary>
+        /// As <see cref="WriteIfMissing(string, string[])"/>, logging to <paramref name="logger"/>.
+        /// Lets tests send messages to their own output instead of the Console.
+        /// </summary>
+        internal static void WriteIfMissing(string gameDirectory, IEnumerable<string> excludedCategories, ILogger logger)
         {
             if (string.IsNullOrWhiteSpace(gameDirectory))
                 throw new ArgumentException("A directory is required.", nameof(gameDirectory));
@@ -62,22 +72,25 @@ namespace Strawhenge.Common.Unity.Editor.Logging
             if (excludedCategories == null)
                 throw new ArgumentNullException(nameof(excludedCategories));
 
+            if (logger == null)
+                throw new ArgumentNullException(nameof(logger));
+
             var path = Path.Combine(gameDirectory, LoggingSetup.ConfigFileName);
 
             if (File.Exists(path))
             {
-                Debug.Log($"{LoggingSetup.ConfigFileName} already exists, so it was left unchanged: '{path}'.");
+                logger.LogInformation($"{LoggingSetup.ConfigFileName} already exists, so it was left unchanged: '{path}'.");
                 return;
             }
 
             if (!Directory.Exists(gameDirectory))
             {
-                Debug.LogWarning($"{LoggingSetup.ConfigFileName} not written: '{gameDirectory}' doesn't exist.");
+                logger.LogWarning($"{LoggingSetup.ConfigFileName} not written: '{gameDirectory}' doesn't exist.");
                 return;
             }
 
             File.WriteAllText(path, LogFileSettingsTemplate.Create(FindCategories(), excludedCategories));
-            Debug.Log($"Wrote {LoggingSetup.ConfigFileName} template: '{path}'.");
+            logger.LogInformation($"Wrote {LoggingSetup.ConfigFileName} template: '{path}'.");
         }
 
         /// <summary>
