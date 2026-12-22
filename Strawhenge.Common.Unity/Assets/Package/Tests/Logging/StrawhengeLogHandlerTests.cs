@@ -24,8 +24,11 @@ namespace Strawhenge.Common.Unity.Tests.Logging
             _isMainThread = true;
             _uncategorizedLogLevel = LogLevel.All;
 
-            _handler = new StrawhengeLogHandler(_innerHandler, () => _isMainThread, () => _uncategorizedLogLevel);
+            _handler = CreateHandler(addPrefixes: true);
         }
+
+        StrawhengeLogHandler CreateHandler(bool addPrefixes) =>
+            new StrawhengeLogHandler(_innerHandler, () => _isMainThread, () => _uncategorizedLogLevel, addPrefixes);
 
         [TearDown]
         public void TearDown()
@@ -91,6 +94,38 @@ namespace Strawhenge.Common.Unity.Tests.Logging
             _handler.LogFormat(LogType.Log, null, "Missing {1}", "Player");
 
             Assert.AreEqual("[Information] Missing {1}", _innerHandler.Messages.Single().Text);
+        }
+
+        [Test]
+        public void Should_not_prefix_messages_when_prefixes_are_off()
+        {
+            _handler = CreateHandler(addPrefixes: false);
+
+            _handler.LogFormat(LogType.Warning, _context, "{0} has {1} items.", "Player", 3);
+
+            Assert.AreEqual("Player has 3 items.", _innerHandler.Messages.Single().Text);
+        }
+
+        [Test]
+        public void Should_give_no_exception_prefix_when_prefixes_are_off()
+        {
+            _handler = CreateHandler(addPrefixes: false);
+
+            _handler.LogException(new Exception("Failed."), _context);
+
+            Assert.AreEqual(string.Empty, _innerHandler.Exceptions.Single().ForwardedPrefix);
+        }
+
+        [Test]
+        public void Should_drop_uncategorized_messages_when_prefixes_are_off()
+        {
+            _handler = CreateHandler(addPrefixes: false);
+            _uncategorizedLogLevel = LogLevel.Error;
+
+            _handler.LogFormat(LogType.Warning, null, "{0}", "Warning");
+            _handler.LogFormat(LogType.Error, null, "{0}", "Error");
+
+            Assert.AreEqual("Error", _innerHandler.Messages.Single().Text);
         }
 
         [Test]

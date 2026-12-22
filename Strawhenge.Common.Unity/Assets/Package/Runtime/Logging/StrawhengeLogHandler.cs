@@ -7,7 +7,7 @@ using Object = UnityEngine.Object;
 namespace Strawhenge.Common.Unity
 {
     /// <summary>
-    /// Wraps Unity's log handler. Adds "[context][type] " to messages, and drops uncategorized messages
+    /// Wraps Unity's log handler. Optionally adds "[context][type] " to messages, and drops uncategorized messages
     /// (direct Debug.Log calls) below the uncategorized log level. Exceptions are never dropped.
     /// </summary>
     class StrawhengeLogHandler : ILogHandler
@@ -29,15 +29,18 @@ namespace Strawhenge.Common.Unity
         readonly ILogHandler _innerHandler;
         readonly Func<bool> _isMainThread;
         readonly Func<LogLevel> _getUncategorizedLogLevel;
+        readonly bool _addPrefixes;
 
         public StrawhengeLogHandler(
             ILogHandler innerHandler,
             Func<bool> isMainThread,
-            Func<LogLevel> getUncategorizedLogLevel)
+            Func<LogLevel> getUncategorizedLogLevel,
+            bool addPrefixes)
         {
             _innerHandler = innerHandler;
             _isMainThread = isMainThread;
             _getUncategorizedLogLevel = getUncategorizedLogLevel;
+            _addPrefixes = addPrefixes;
         }
 
         public void LogFormat(LogType logType, Object context, string format, params object[] args)
@@ -46,14 +49,18 @@ namespace Strawhenge.Common.Unity
                 !_getUncategorizedLogLevel().HasFlag(UnityLogFormat.ToLogLevel(logType)))
                 return;
 
-            var message = UnityLogFormat.GetPrefix(logType, DescribeContext(context)) + Format(format, args);
+            var message = _addPrefixes
+                ? UnityLogFormat.GetPrefix(logType, DescribeContext(context)) + Format(format, args)
+                : Format(format, args);
 
             Forward(string.Empty, () => _innerHandler.LogFormat(logType, context, "{0}", message));
         }
 
         public void LogException(Exception exception, Object context)
         {
-            var prefix = UnityLogFormat.GetPrefix(LogType.Exception, DescribeContext(context));
+            var prefix = _addPrefixes
+                ? UnityLogFormat.GetPrefix(LogType.Exception, DescribeContext(context))
+                : string.Empty;
 
             Forward(prefix, () => _innerHandler.LogException(exception, context));
         }
