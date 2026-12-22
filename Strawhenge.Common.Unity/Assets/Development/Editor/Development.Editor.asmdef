@@ -1,0 +1,20 @@
+{
+    "name": "Development.Editor",
+    "rootNamespace": "Development.Editor",
+    "references": [
+        "GUID:573f964641357d742b084229355eddf9",
+        "GUID:ab0e643ec0e5c9a4e976743cf4c3ad5e",
+        "GUID:5169d5b2f72782c4f9245e48a6c515d5"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -3,14 +3,17 @@ using UnityEngine;
 
 namespace Development.Logging
 {
-    static class Configuration
+    public static class Configuration
     {
+        public const string GlobalSettingResource = "Global";
+        public const string UncategorizedSettingResource = "Uncategorized";
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Initialize()
         {
             LoggingSetup.Configure(
-                globalSettingResourcePath: "Global",
-                uncategorizedSettingResourcePath: "Uncategorized",
+                globalSettingResourcePath: GlobalSettingResource,
+                uncategorizedSettingResourcePath: UncategorizedSettingResource,
                 enableBuildFileLogs: true);
         }
     }
