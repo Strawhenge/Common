@@ -1,5 +1,4 @@
 using System;
-using Moq;
 using Strawhenge.Common.Logging;
 using Xunit;
 
@@ -12,15 +11,15 @@ namespace Strawhenge.Common.Tests.Logging
         const string Error = "Error message";
         static readonly Exception Exception = new Exception("This is an exception.");
 
-        readonly Mock<ILogger> _innerLogger;
+        readonly FakeLogger _innerLogger;
         readonly LogLevelsDecorator _decorator;
 
         LogLevel _logLevel;
         
         public LogLevelsDecoratorTests()
         {
-            _innerLogger = new Mock<ILogger>();
-            _decorator = new LogLevelsDecorator(_innerLogger.Object, () => _logLevel);
+            _innerLogger = new FakeLogger();
+            _decorator = new LogLevelsDecorator(_innerLogger, () => _logLevel);
         }
 
         [Fact]

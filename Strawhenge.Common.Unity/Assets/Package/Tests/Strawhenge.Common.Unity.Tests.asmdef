@@ -12,7 +12,8 @@
     "overrideReferences": true,
     "precompiledReferences": [
         "nunit.framework.dll",
-        "FunctionalUtilities.dll"
+        "FunctionalUtilities.dll",
+        "Strawhenge.Common.dll"
     ],
     "autoReferenced": false,
     "defineConstraints": [

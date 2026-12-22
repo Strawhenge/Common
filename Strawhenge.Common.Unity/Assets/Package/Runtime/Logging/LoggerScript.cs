@@ -1,4 +1,3 @@
-using Strawhenge.Common.Logging;
 using UnityEngine;
 using ILogger = Strawhenge.Common.Logging.ILogger;
 
@@ -6,7 +5,7 @@ namespace Strawhenge.Common.Unity
 {
     public class LoggerScript : MonoBehaviour
     {
-        [SerializeField] LogLevel _logLevel = LogLevel.All;
+        [SerializeField] LogSettingsScriptableObject _settings;
 
         ILogger _logger;
 
@@ -19,9 +18,11 @@ namespace Strawhenge.Common.Unity
 
         ILogger CreateLogger()
         {
-            return new LogLevelsDecorator(
-                innerLogger: new UnityLogger(gameObject),
-                getLogLevel: () => _logLevel);
+            // Without settings, the logger is uncategorized, so the uncategorized log level applies.
+            if (_settings == null)
+                return new UnityLogger(gameObject);
+
+            return new CategorizedUnityLogger(gameObject, _settings.CreateGetLogLevel());
         }
     }
 }

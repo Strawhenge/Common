@@ -1,23 +1,23 @@
-using Moq;
+using Xunit;
 
 namespace Strawhenge.Common.Tests.Logging
 {
     public partial class LogLevelsDecoratorTests
     {
-        void VerifyInformationLogged() => _innerLogger.Verify(x => x.LogInformation(Info));
+        void VerifyInformationLogged() => Assert.Contains(Info, _innerLogger.Information);
 
-        void VerifyInformationNotLogged() => _innerLogger.Verify(x => x.LogInformation(Info), Times.Never);
+        void VerifyInformationNotLogged() => Assert.DoesNotContain(Info, _innerLogger.Information);
 
-        void VerifyWarningLogged() => _innerLogger.Verify(x => x.LogWarning(Warning));
+        void VerifyWarningLogged() => Assert.Contains(Warning, _innerLogger.Warnings);
 
-        void VerifyWarningNotLogged() => _innerLogger.Verify(x => x.LogWarning(Warning), Times.Never);
+        void VerifyWarningNotLogged() => Assert.DoesNotContain(Warning, _innerLogger.Warnings);
 
-        void VerifyErrorLogged() => _innerLogger.Verify(x => x.LogError(Error));
+        void VerifyErrorLogged() => Assert.Contains(Error, _innerLogger.Errors);
 
-        void VerifyErrorNotLogged() => _innerLogger.Verify(x => x.LogError(Error), Times.Never);
+        void VerifyErrorNotLogged() => Assert.DoesNotContain(Error, _innerLogger.Errors);
 
-        void VerifyExceptionLogged() => _innerLogger.Verify(x => x.LogException(Exception));
+        void VerifyExceptionLogged() => Assert.Contains(Exception, _innerLogger.Exceptions);
 
-        void VerifyExceptionNotLogged() => _innerLogger.Verify(x => x.LogException(Exception), Times.Never);
+        void VerifyExceptionNotLogged() => Assert.DoesNotContain(Exception, _innerLogger.Exceptions);
     }
 }

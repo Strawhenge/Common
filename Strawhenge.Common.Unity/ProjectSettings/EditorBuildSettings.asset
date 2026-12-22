@@ -4,5 +4,8 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Package/Samples/Logging/logging sample.unity
+    guid: 76e6fd23525bcb94e8127fbc8e5bbcb4
   m_configObjects: {}
