@@ -1,0 +1,112 @@
+using System;
+using System.IO;
+using System.Linq;
+using Strawhenge.Common.Logging.Files;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+namespace Strawhenge.Common.Unity.Editor.Logging
+{
+    /// <summary>
+    /// Writes a logging.ini template next to a build, where <see cref="LoggingSetup"/> reads it.
+    /// The template has logging off and lists the categories of every <see cref="LogSettingsScriptableObject"/>
+    /// in the project, plus <see cref="GlobalUnityLogger.Category"/>. An existing logging.ini is never overwritten.
+    /// </summary>
+    /// <example>
+    /// // In an Editor folder.
+    /// class LoggingBuildProcessor : IPostprocessBuildWithReport
+    /// {
+    ///     public int callbackOrder => 0;
+    ///
+    ///     public void OnPostprocessBuild(BuildReport report) => LogFileTemplate.WriteIfMissing(report);
+    /// }
+    /// </example>
+    public static class LogFileTemplate
+    {
+        /// <summary>
+        /// Writes the template for a Windows, Linux or macOS build. Other platforms are skipped.
+        /// </summary>
+        public static void WriteIfMissing(BuildReport report)
+        {
+            if (report == null)
+                throw new ArgumentNullException(nameof(report));
+
+            var platform = report.summary.platform;
+
+            if (!TryGetGameDirectory(platform, report.summary.outputPath, out var gameDirectory))
+            {
+                Debug.Log($"{LoggingSetup.ConfigFileName} not written: {platform} builds don't read it.");
+                return;
+            }
+
+            WriteIfMissing(gameDirectory);
+        }
+
+        /// <summary>
+        /// Writes the template to <paramref name="gameDirectory"/>: the folder containing the executable
+        /// on Windows and Linux, or the .app bundle on macOS.
+        /// </summary>
+        public static void WriteIfMissing(string gameDirectory)
+        {
+            if (string.IsNullOrWhiteSpace(gameDirectory))
+                throw new ArgumentException("A directory is required.", nameof(gameDirectory));
+
+            var path = Path.Combine(gameDirectory, LoggingSetup.ConfigFileName);
+
+            if (File.Exists(path))
+            {
+                Debug.Log($"{LoggingSetup.ConfigFileName} already exists, so it was left unchanged: '{path}'.");
+                return;
+            }
+
+            if (!Directory.Exists(gameDirectory))
+            {
+                Debug.LogWarning($"{LoggingSetup.ConfigFileName} not written: '{gameDirectory}' doesn't exist.");
+                return;
+            }
+
+            File.WriteAllText(path, LogFileSettingsTemplate.Create(FindCategories()));
+            Debug.Log($"Wrote {LoggingSetup.ConfigFileName} template: '{path}'.");
+        }
+
+        /// <summary>
+        /// Where <see cref="LoggingSetup"/> looks for logging.ini: the parent of Application.dataPath.
+        /// That's the executable's folder on Windows and Linux, and the .app bundle on macOS.
+        /// </summary>
+        internal static bool TryGetGameDirectory(BuildTarget platform, string outputPath, out string gameDirectory)
+        {
+            gameDirectory = null;
+
+            if (string.IsNullOrWhiteSpace(outputPath))
+                return false;
+
+            switch (platform)
+            {
+                case BuildTarget.StandaloneWindows:
+                case BuildTarget.StandaloneWindows64:
+                case BuildTarget.StandaloneLinux64:
+                    // The output path is the executable.
+                    gameDirectory = Path.GetDirectoryName(outputPath);
+                    return !string.IsNullOrEmpty(gameDirectory);
+
+                case BuildTarget.StandaloneOSX:
+                    // The output path is the .app bundle.
+                    gameDirectory = outputPath;
+                    return true;
+
+                default:
+                    return false;
+            }
+        }
+
+        static string[] FindCategories() =>
+            AssetDatabase.FindAssets($"t:{nameof(LogSettingsScriptableObject)}")
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Select(AssetDatabase.LoadAssetAtPath<LogSettingsScriptableObject>)
+                .Where(settings => settings != null)
+                .Select(settings => settings.Category)
+                .Append(GlobalUnityLogger.Category)
+                .ToArray();
+    }
+}
