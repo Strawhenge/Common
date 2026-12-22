@@ -19,7 +19,8 @@ namespace Strawhenge.Common.Unity.Editor.Logging
     /// {
     ///     public int callbackOrder => 0;
     ///
-    ///     public void OnPostprocessBuild(BuildReport report) => LogFileTemplate.WriteIfMissing(report);
+    ///     public void OnPostprocessBuild(BuildReport report) =>
+    ///         LogFileTemplate.WriteIfMissing(report, excludedCategories: "Uncategorized");
     /// }
     /// </example>
     public static class LogFileTemplate
@@ -27,7 +28,10 @@ namespace Strawhenge.Common.Unity.Editor.Logging
         /// <summary>
         /// Writes the template for a Windows, Linux or macOS build. Other platforms are skipped.
         /// </summary>
-        public static void WriteIfMissing(BuildReport report)
+        /// <param name="report">The build's report.</param>
+        /// <param name="excludedCategories">Categories to leave out of the template, ignoring case,
+        /// such as the name of the settings asset used for uncategorized messages.</param>
+        public static void WriteIfMissing(BuildReport report, params string[] excludedCategories)
         {
             if (report == null)
                 throw new ArgumentNullException(nameof(report));
@@ -40,17 +44,23 @@ namespace Strawhenge.Common.Unity.Editor.Logging
                 return;
             }
 
-            WriteIfMissing(gameDirectory);
+            WriteIfMissing(gameDirectory, excludedCategories);
         }
 
         /// <summary>
         /// Writes the template to <paramref name="gameDirectory"/>: the folder containing the executable
         /// on Windows and Linux, or the .app bundle on macOS.
         /// </summary>
-        public static void WriteIfMissing(string gameDirectory)
+        /// <param name="gameDirectory">The folder to write logging.ini to.</param>
+        /// <param name="excludedCategories">Categories to leave out of the template, ignoring case,
+        /// such as the name of the settings asset used for uncategorized messages.</param>
+        public static void WriteIfMissing(string gameDirectory, params string[] excludedCategories)
         {
             if (string.IsNullOrWhiteSpace(gameDirectory))
                 throw new ArgumentException("A directory is required.", nameof(gameDirectory));
+
+            if (excludedCategories == null)
+                throw new ArgumentNullException(nameof(excludedCategories));
 
             var path = Path.Combine(gameDirectory, LoggingSetup.ConfigFileName);
 
@@ -66,7 +76,7 @@ namespace Strawhenge.Common.Unity.Editor.Logging
                 return;
             }
 
-            File.WriteAllText(path, LogFileSettingsTemplate.Create(FindCategories()));
+            File.WriteAllText(path, LogFileSettingsTemplate.Create(FindCategories(), excludedCategories));
             Debug.Log($"Wrote {LoggingSetup.ConfigFileName} template: '{path}'.");
         }
 

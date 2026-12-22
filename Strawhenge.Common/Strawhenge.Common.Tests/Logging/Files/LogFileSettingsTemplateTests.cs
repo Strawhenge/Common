@@ -70,6 +70,35 @@ namespace Strawhenge.Common.Tests.Logging.Files
         }
 
         [Fact]
+        public void Should_leave_out_excluded_categories_ignoring_case_and_whitespace()
+        {
+            var template = LogFileSettingsTemplate.Create(
+                new[] { "Player", "Uncategorized", "Global", "Inventory" },
+                new[] { "uncategorized", " Global ", "Weather" });
+
+            var categoryLines = Lines(template)
+                .SkipWhile(line => line != "[Categories]")
+                .Skip(1)
+                .ToArray();
+
+            Assert.Equal(new[] { "# Inventory = All", "# Player = All" }, categoryLines);
+        }
+
+        [Fact]
+        public void Should_say_when_all_categories_are_excluded()
+        {
+            var template = LogFileSettingsTemplate.Create(new[] { "Uncategorized" }, new[] { "Uncategorized" });
+
+            Assert.Contains("# No categories found.", template);
+        }
+
+        [Fact]
+        public void Should_throw_when_excluded_categories_are_null()
+        {
+            Assert.Throws<ArgumentNullException>(() => LogFileSettingsTemplate.Create(new[] { "Player" }, null));
+        }
+
+        [Fact]
         public void Should_say_when_there_are_no_categories()
         {
             var template = LogFileSettingsTemplate.Create(new string[0]);

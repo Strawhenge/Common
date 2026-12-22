@@ -11,14 +11,30 @@ namespace Strawhenge.Common.Logging.Files
     /// </summary>
     public static class LogFileSettingsTemplate
     {
-        public static string Create(IEnumerable<string> categories)
+        public static string Create(IEnumerable<string> categories) =>
+            Create(categories, Enumerable.Empty<string>());
+
+        /// <param name="categories">Categories to list.</param>
+        /// <param name="excludedCategories">Categories to leave out, ignoring case,
+        /// such as the name of the settings asset used for uncategorized messages.</param>
+        public static string Create(IEnumerable<string> categories, IEnumerable<string> excludedCategories)
         {
             if (categories == null)
                 throw new ArgumentNullException(nameof(categories));
 
+            if (excludedCategories == null)
+                throw new ArgumentNullException(nameof(excludedCategories));
+
+            var excluded = new HashSet<string>(
+                excludedCategories
+                    .Where(name => !string.IsNullOrWhiteSpace(name))
+                    .Select(name => name.Trim()),
+                StringComparer.OrdinalIgnoreCase);
+
             var names = categories
                 .Where(name => !string.IsNullOrWhiteSpace(name))
                 .Select(name => name.Trim())
+                .Where(name => !excluded.Contains(name))
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
                 .ToArray();

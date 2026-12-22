@@ -52,6 +52,15 @@ namespace Strawhenge.Common.Unity.Editor.Tests
         }
 
         [Test]
+        public void Should_leave_out_excluded_categories()
+        {
+            LogFileTemplate.WriteIfMissing(_directory, GlobalUnityLogger.Category);
+
+            var text = File.ReadAllText(Path.Combine(_directory, LoggingSetup.ConfigFileName));
+            StringAssert.DoesNotContain($"# {GlobalUnityLogger.Category} = All", text);
+        }
+
+        [Test]
         public void Should_not_overwrite_existing_file()
         {
             var path = Path.Combine(_directory, LoggingSetup.ConfigFileName);
