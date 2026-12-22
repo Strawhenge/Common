@@ -3,7 +3,7 @@ using Xunit;
 
 namespace Strawhenge.Common.Tests.RangeTests
 {
-    public class FloatRange_Tests
+    public class FloatRangeTests
     {
         [Theory]
         [InlineData(0, -1)]
@@ -11,7 +11,7 @@ namespace Strawhenge.Common.Tests.RangeTests
         [InlineData(100, -100)]
         [InlineData(1.5f, 1.49f)]
         [InlineData(float.MaxValue, float.MinValue)]
-        public void IsValidRange_ShouldBeFalse(float min, float max)
+        public void IsValidRange_should_be_false(float min, float max)
         {
             Assert.False(
                 FloatRange.IsValidRange(min, max));
@@ -24,7 +24,7 @@ namespace Strawhenge.Common.Tests.RangeTests
         [InlineData(0, 10)]
         [InlineData(-100, 100)]
         [InlineData(float.MinValue, float.MaxValue)]
-        public void IsValidRange_ShouldBeTrue(float min, float max)
+        public void IsValidRange_should_be_true(float min, float max)
         {
             Assert.True(
                 FloatRange.IsValidRange(min, max));
@@ -37,7 +37,7 @@ namespace Strawhenge.Common.Tests.RangeTests
         [InlineData(0, 10, 11)]
         [InlineData(0, 10, -11)]
         [InlineData(float.MinValue, 0, float.MaxValue)]
-        public void IsInRange_ShouldBeFalse(float min, float max, float value)
+        public void IsInRange_should_be_false(float min, float max, float value)
         {
             var sut = new FloatRange(min, max);
 
@@ -53,7 +53,7 @@ namespace Strawhenge.Common.Tests.RangeTests
         [InlineData(0, 10, 0)]
         [InlineData(0, 10, 0.001f)]
         [InlineData(float.MinValue, float.MaxValue, 0)]
-        public void IsInRange_ShouldBeTrue(float min, float max, float value)
+        public void IsInRange_should_be_true(float min, float max, float value)
         {
             var sut = new FloatRange(min, max);
 
@@ -67,7 +67,7 @@ namespace Strawhenge.Common.Tests.RangeTests
         [InlineData(0, 0, -10, 0)]
         [InlineData(0, 1, 0.5f, 0.5f)]
         [InlineData(-10, 10, -10.5f, -10)]
-        public void Clamp_ShouldReturnExpectedValue(float min, float max, float value, float expected)
+        public void Clamp_should_return_expected_value(float min, float max, float value, float expected)
         {
             var sut = new FloatRange(min, max);
 
@@ -83,7 +83,7 @@ namespace Strawhenge.Common.Tests.RangeTests
         [InlineData(0, 10)]
         [InlineData(-100, 100)]
         [InlineData(float.MinValue, float.MaxValue)]
-        public void ImplicitOperator_ShouldInstantiateViaTuple(float min, float max)
+        public void Implicit_operator_should_instantiate_via_tuple(float min, float max)
         {
             FloatRange sut = (min, max);
 
