@@ -9,6 +9,7 @@ namespace Strawhenge.Common.Unity.AnimatorBehaviours
     /// Handles resubscribing to StateMachineBehaviour events when animator is reloaded.
     /// </summary>
     /// <typeparam name="T">The StateMachineBehaviour, which must implement IHasDestroyedEvent</typeparam>
+    [Obsolete]
     public class StateMachineEvents<T> where T : StateMachineBehaviour, IHasDestroyedEvent
     {
         readonly Animator _animator;
