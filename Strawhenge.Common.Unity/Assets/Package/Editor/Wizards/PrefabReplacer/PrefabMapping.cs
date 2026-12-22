@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.Wizards.PrefabReplacer
 {
     [Serializable]
     public class PrefabMapping

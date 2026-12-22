@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.Wizards.NestedFieldMigration
 {
     class NestedFieldMigrationPlan
     {

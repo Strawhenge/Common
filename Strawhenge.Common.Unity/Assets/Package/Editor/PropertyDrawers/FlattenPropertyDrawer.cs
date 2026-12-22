@@ -6,7 +6,7 @@ using Strawhenge.Common.Unity.Serialization;
 using UnityEditor;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.PropertyDrawers
 {
     // Draws a [Flatten] field's children in its place, each as it would be drawn on its own (headers, tooltips and
     // custom drawers included), with no label or foldout for the field itself.

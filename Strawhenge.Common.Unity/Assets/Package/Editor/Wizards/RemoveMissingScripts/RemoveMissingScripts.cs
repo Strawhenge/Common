@@ -2,7 +2,7 @@ using System;
 using UnityEditor;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.Wizards.RemoveMissingScripts
 {
     static class RemoveMissingScripts
     {

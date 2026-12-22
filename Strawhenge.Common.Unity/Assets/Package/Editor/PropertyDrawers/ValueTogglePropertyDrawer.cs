@@ -2,7 +2,7 @@ using Strawhenge.Common.Unity.Serialization.ValueToggle;
 using UnityEditor;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.PropertyDrawers
 {
     [CustomPropertyDrawer(typeof(ValueToggle<>))]
     public class ValueTogglePropertyDrawer : PropertyDrawer

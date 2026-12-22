@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.Wizards.NestedFieldMigration
 {
     // Copies a ScriptableObject's fields into a nested serialized object that has fields of the same names, for when
     // the fields move into one (such as the serialized version of a SerializedSource, drawn with [Flatten]). Run it

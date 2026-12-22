@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.Wizards.AutoAssignFields
 {
     class FieldProposal
     {

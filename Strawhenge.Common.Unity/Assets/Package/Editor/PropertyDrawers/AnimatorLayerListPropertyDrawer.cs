@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.PropertyDrawers
 {
     // Draws a field for the animator controller, then a checkbox for each of its layers. Selected names the controller
     // doesn't have (it was changed, or the layer was renamed) are kept and listed as missing, until they're unchecked.

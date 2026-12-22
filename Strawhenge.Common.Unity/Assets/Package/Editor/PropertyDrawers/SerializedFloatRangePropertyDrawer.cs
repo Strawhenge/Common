@@ -2,7 +2,7 @@ using Strawhenge.Common.Unity.Serialization.SerializedFloatRange;
 using UnityEditor;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.PropertyDrawers
 {
     // Draws a SerializedFloatRange as Min and Max side by side on one line, with a warning underneath if max < min.
     // It never changes the values itself, so viewing an asset doesn't edit it.

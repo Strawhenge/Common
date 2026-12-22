@@ -5,7 +5,7 @@ using Strawhenge.Common.Extensions;
 using UnityEditor;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.Wizards.AutoAssignFields
 {
     static class Proposals
     {

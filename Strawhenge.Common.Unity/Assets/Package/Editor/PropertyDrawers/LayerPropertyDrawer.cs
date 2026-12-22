@@ -2,7 +2,7 @@ using Strawhenge.Common.Unity.Serialization;
 using UnityEditor;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.PropertyDrawers
 {
     [CustomPropertyDrawer(typeof(Layer))]
     public class LayerPropertyDrawer : PropertyDrawer

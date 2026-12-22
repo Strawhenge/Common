@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.PropertyDrawers
 {
     [CustomPropertyDrawer(typeof(SerializedList<>))]
     public class SerializedListPropertyDrawer : PropertyDrawer

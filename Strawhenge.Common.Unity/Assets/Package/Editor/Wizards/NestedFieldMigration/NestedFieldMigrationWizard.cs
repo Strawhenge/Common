@@ -5,7 +5,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.Wizards.NestedFieldMigration
 {
     // Copies the fields of every asset of a ScriptableObject type into one of its nested serialized objects, by
     // field name (NestedFieldMigration). Opened with a script selected in the Project window, it starts with that.

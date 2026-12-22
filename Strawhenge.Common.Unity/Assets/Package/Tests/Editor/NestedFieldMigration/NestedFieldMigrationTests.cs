@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
-using Strawhenge.Common.Unity.Editor;
+using Strawhenge.Common.Unity.Editor.Wizards.NestedFieldMigration;
 using UnityEngine;
 
 namespace Strawhenge.Common.Unity.Tests.Editor

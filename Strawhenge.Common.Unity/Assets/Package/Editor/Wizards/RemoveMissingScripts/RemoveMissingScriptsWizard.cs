@@ -1,6 +1,6 @@
 using UnityEditor;
 
-namespace Strawhenge.Common.Unity.Editor
+namespace Strawhenge.Common.Unity.Editor.Wizards.RemoveMissingScripts
 {
     public class RemoveMissingScriptsWizard : ScriptableWizard
     {
