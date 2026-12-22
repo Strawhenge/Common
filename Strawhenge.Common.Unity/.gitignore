@@ -76,3 +76,5 @@ crashlytics-build.properties
 !/[Aa]ssets/Package/
 !/[Aa]ssets/Package.meta
 /[Aa]ssets/Package/Runtime/Strawhenge.Common.dll
+!/[Aa]ssets/Development/
+!/[Aa]ssets/Development.meta
