@@ -6,6 +6,10 @@ using Object = UnityEngine.Object;
 
 namespace Strawhenge.Common.Unity
 {
+    /// <summary>
+    /// Logs to Unity as uncategorized, the same as a direct Debug call:
+    /// once <see cref="LoggingSetup"/> is configured, the uncategorized log level applies.
+    /// </summary>
     public class UnityLogger : ILogger
     {
         readonly Object _context;
@@ -15,7 +19,7 @@ namespace Strawhenge.Common.Unity
             _context = context;
         }
 
-        public bool IsEnabled(LogLevel level) => true;
+        public bool IsEnabled(LogLevel level) => LoggingSetup.UncategorizedLogLevel.HasFlag(level);
 
         public void LogInformation(string message)
         {

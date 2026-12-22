@@ -1,11 +1,15 @@
 using System;
+using System.Threading;
 using Strawhenge.Common.Logging;
 using UnityEngine;
 using ILogger = Strawhenge.Common.Logging.ILogger;
 
 namespace Strawhenge.Common.Unity
 {
-    public class GlobalUnityLogger : ILogger
+    /// <summary>
+    /// A logger for code without a game object, in the category <see cref="Category"/>.
+    /// </summary>
+    public static class GlobalUnityLogger
     {
         /// <summary>
         /// Name used for this logger in a log file's [Categories] section.
@@ -13,8 +17,9 @@ namespace Strawhenge.Common.Unity
         public const string Category = "Global";
 
         static Func<LogLevel> _getLogLevel = () => LogLevel.All;
+        static int _categoryReported;
 
-        public static void Configure(Func<LogLevel> getLogLevel)
+        internal static void Configure(Func<LogLevel> getLogLevel)
         {
             if (getLogLevel == null)
             {
@@ -25,34 +30,16 @@ namespace Strawhenge.Common.Unity
             _getLogLevel = getLogLevel;
         }
 
-        public static ILogger Instance { get; } = new LogLevelsDecorator(new GlobalUnityLogger(), GetLogLevel);
+        public static ILogger Instance { get; } = new CategorizedUnityLogger(context: null, GetLogLevel);
 
-        static LogLevel GetLogLevel() => UnityLogLevelOverrides.Current.GetCategoryLogLevel(Category, _getLogLevel());
-
-        GlobalUnityLogger()
+        static LogLevel GetLogLevel()
         {
-        }
+            var configured = _getLogLevel();
 
-        public bool IsEnabled(LogLevel level) => true;
+            if (Interlocked.Exchange(ref _categoryReported, 1) == 0)
+                UnityLogLevelOverrides.ReportCategoryUsed(Category, configured);
 
-        public void LogInformation(string message)
-        {
-            Debug.Log(message);
-        }
-
-        public void LogWarning(string message)
-        {
-            Debug.LogWarning(message);
-        }
-
-        public void LogError(string message)
-        {
-            Debug.LogError(message);
-        }
-
-        public void LogException(Exception exception)
-        {
-            Debug.LogException(exception);
+            return UnityLogLevelOverrides.Current.GetCategoryLogLevel(Category, configured);
         }
     }
 }

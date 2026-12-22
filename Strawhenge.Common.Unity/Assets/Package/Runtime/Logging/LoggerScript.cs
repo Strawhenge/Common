@@ -1,4 +1,3 @@
-using Strawhenge.Common.Logging;
 using UnityEngine;
 using ILogger = Strawhenge.Common.Logging.ILogger;
 
@@ -19,9 +18,11 @@ namespace Strawhenge.Common.Unity
 
         ILogger CreateLogger()
         {
-            return new LogLevelsDecorator(
-                innerLogger: new UnityLogger(gameObject),
-                getLogLevel: _settings.CreateGetLogLevel());
+            // Without settings, the logger is uncategorized, so the uncategorized log level applies.
+            if (_settings == null)
+                return new UnityLogger(gameObject);
+
+            return new CategorizedUnityLogger(gameObject, _settings.CreateGetLogLevel());
         }
     }
 }
