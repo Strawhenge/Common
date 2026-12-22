@@ -7,6 +7,11 @@ namespace Strawhenge.Common.Unity
 {
     public class GlobalUnityLogger : ILogger
     {
+        /// <summary>
+        /// Name used for this logger in a log file's [Categories] section.
+        /// </summary>
+        public const string Category = "Global";
+
         static Func<LogLevel> _getLogLevel = () => LogLevel.All;
 
         public static void Configure(Func<LogLevel> getLogLevel)
@@ -22,7 +27,7 @@ namespace Strawhenge.Common.Unity
 
         public static ILogger Instance { get; } = new LogLevelsDecorator(new GlobalUnityLogger(), GetLogLevel);
 
-        static LogLevel GetLogLevel() => _getLogLevel();
+        static LogLevel GetLogLevel() => UnityLogLevelOverrides.Current.GetCategoryLogLevel(Category, _getLogLevel());
 
         GlobalUnityLogger()
         {
