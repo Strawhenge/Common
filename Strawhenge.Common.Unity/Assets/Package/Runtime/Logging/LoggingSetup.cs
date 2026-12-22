@@ -205,6 +205,12 @@ namespace Strawhenge.Common.Unity
                           (_fileSettings.DefaultLogLevel.HasValue
                               ? _fileSettings.DefaultLogLevel.Value.ToString()
                               : "not set, so categories without an entry use the levels set in the game") + ".");
+            _writer.Write("[Levels] Global: " +
+                          (_fileSettings.GlobalLogLevel.HasValue
+                              ? _fileSettings.GlobalLogLevel.Value.ToString()
+                              : _fileSettings.DefaultLogLevel.HasValue
+                                  ? $"not set, so Default ({_fileSettings.DefaultLogLevel.Value})"
+                                  : $"not set, so {GlobalUnityLogger.ConfiguredLogLevel} (set in the game)") + ".");
             _writer.Write("[Levels] Uncategorized: " +
                           (_fileSettings.UncategorizedLogLevel.HasValue
                               ? _fileSettings.UncategorizedLogLevel.Value.ToString()

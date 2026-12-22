@@ -17,6 +17,7 @@ namespace Strawhenge.Common.Logging.Files
     ///
     /// [Levels]
     /// Default = Warning, Error
+    /// Global = Warning, Error
     /// Uncategorized = Error
     ///
     /// [Categories]
@@ -31,6 +32,7 @@ namespace Strawhenge.Common.Logging.Files
         public const string DirectoryKey = "Directory";
         public const string MaxFilesKey = "MaxFiles";
         public const string DefaultKey = "Default";
+        public const string GlobalKey = "Global";
         public const string UncategorizedKey = "Uncategorized";
 
         public static LogFileSettingsParseResult Parse(string text)
@@ -51,6 +53,7 @@ namespace Strawhenge.Common.Logging.Files
             string _directory;
             int _maxFiles = LogFileSettings.DefaultMaxFiles;
             LogLevel? _defaultLogLevel;
+            LogLevel? _globalLogLevel;
             LogLevel? _uncategorizedLogLevel;
 
             string _section = string.Empty;
@@ -71,7 +74,7 @@ namespace Strawhenge.Common.Logging.Files
             public LogFileSettingsParseResult CreateResult()
             {
                 var settings = new LogFileSettings(
-                    _enabled, _directory, _maxFiles, _defaultLogLevel, _uncategorizedLogLevel, _categories);
+                    _enabled, _directory, _maxFiles, _defaultLogLevel, _globalLogLevel, _uncategorizedLogLevel, _categories);
 
                 return new LogFileSettingsParseResult(settings, _problems);
             }
@@ -184,6 +187,11 @@ namespace Strawhenge.Common.Logging.Files
                     if (TryParseLogLevel(key, value, out var logLevel))
                         _defaultLogLevel = logLevel;
                 }
+                else if (IsKey(key, GlobalKey))
+                {
+                    if (TryParseLogLevel(key, value, out var logLevel))
+                        _globalLogLevel = logLevel;
+                }
                 else if (IsKey(key, UncategorizedKey))
                 {
                     if (TryParseLogLevel(key, value, out var logLevel))
@@ -192,7 +200,7 @@ namespace Strawhenge.Common.Logging.Files
                 else
                 {
                     AddProblem($"Unknown setting '{key}' in [{LevelsSection}]. " +
-                               $"Expected {DefaultKey} or {UncategorizedKey}; " +
+                               $"Expected {DefaultKey}, {GlobalKey} or {UncategorizedKey}; " +
                                $"put categories under [{CategoriesSection}].");
                 }
             }

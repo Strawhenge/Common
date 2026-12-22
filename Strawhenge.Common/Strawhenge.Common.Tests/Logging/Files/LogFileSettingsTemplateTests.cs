@@ -21,6 +21,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
             Assert.False(result.Settings.Directory.HasSome());
             Assert.Equal(LogFileSettings.DefaultMaxFiles, result.Settings.MaxFiles);
             Assert.Null(result.Settings.DefaultLogLevel);
+            Assert.Null(result.Settings.GlobalLogLevel);
             Assert.Null(result.Settings.UncategorizedLogLevel);
             Assert.Empty(result.Settings.CategoryLogLevels);
         }
@@ -58,6 +59,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
             var template = LogFileSettingsTemplate.Create(new string[0])
                 .Replace("# Directory = Logs", "Directory = Logs")
                 .Replace("# Default = Warning, Error", "Default = Warning, Error")
+                .Replace("# Global = Warning, Error", "Global = Warning, Error")
                 .Replace("# Uncategorized = Warning, Error", "Uncategorized = Warning, Error");
 
             var result = LogFileSettingsParser.Parse(template);
@@ -66,6 +68,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
             Assert.True(result.Settings.Directory.HasSome(out var directory));
             Assert.Equal("Logs", directory);
             Assert.Equal(LogLevel.Warning | LogLevel.Error, result.Settings.DefaultLogLevel);
+            Assert.Equal(LogLevel.Warning | LogLevel.Error, result.Settings.GlobalLogLevel);
             Assert.Equal(LogLevel.Warning | LogLevel.Error, result.Settings.UncategorizedLogLevel);
         }
 

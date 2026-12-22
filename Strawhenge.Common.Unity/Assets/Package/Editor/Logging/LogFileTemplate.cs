@@ -12,7 +12,8 @@ namespace Strawhenge.Common.Unity.Editor.Logging
     /// <summary>
     /// Writes a logging.ini template next to a build, where <see cref="LoggingSetup"/> reads it.
     /// The template has logging off and lists the categories of every <see cref="LogSettingsScriptableObject"/>
-    /// in the project, plus <see cref="GlobalUnityLogger.Category"/>. An existing logging.ini is never overwritten.
+    /// in the project. Global and Uncategorized are set under [Levels], so exclude their settings assets' names.
+    /// An existing logging.ini is never overwritten.
     /// What it did is logged with <see cref="GlobalUnityLogger"/>.
     /// </summary>
     /// <example>
@@ -22,7 +23,7 @@ namespace Strawhenge.Common.Unity.Editor.Logging
     ///     public int callbackOrder => 0;
     ///
     ///     public void OnPostprocessBuild(BuildReport report) =>
-    ///         LogFileTemplate.WriteIfMissing(report, excludedCategories: "Uncategorized");
+    ///         LogFileTemplate.WriteIfMissing(report, excludedCategories: new[] { "Global", "Uncategorized" });
     /// }
     /// </example>
     public static class LogFileTemplate
@@ -129,7 +130,6 @@ namespace Strawhenge.Common.Unity.Editor.Logging
                 .Select(AssetDatabase.LoadAssetAtPath<LogSettingsScriptableObject>)
                 .Where(settings => settings != null)
                 .Select(settings => settings.Category)
-                .Append(GlobalUnityLogger.Category)
                 .ToArray();
     }
 }

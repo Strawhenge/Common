@@ -13,6 +13,7 @@ namespace Strawhenge.Common.Logging.Files
             directory: null,
             maxFiles: DefaultMaxFiles,
             defaultLogLevel: null,
+            globalLogLevel: null,
             uncategorizedLogLevel: null,
             categoryLogLevels: new Dictionary<string, LogLevel>());
 
@@ -23,6 +24,7 @@ namespace Strawhenge.Common.Logging.Files
             string directory,
             int maxFiles,
             LogLevel? defaultLogLevel,
+            LogLevel? globalLogLevel,
             LogLevel? uncategorizedLogLevel,
             IReadOnlyDictionary<string, LogLevel> categoryLogLevels)
         {
@@ -35,6 +37,7 @@ namespace Strawhenge.Common.Logging.Files
                 : Maybe.Some(directory.Trim());
             MaxFiles = maxFiles;
             DefaultLogLevel = defaultLogLevel;
+            GlobalLogLevel = globalLogLevel;
             UncategorizedLogLevel = uncategorizedLogLevel;
 
             _categoryLogLevels = new Dictionary<string, LogLevel>(StringComparer.OrdinalIgnoreCase);
@@ -58,7 +61,8 @@ namespace Strawhenge.Common.Logging.Files
         public int MaxFiles { get; }
 
         /// <summary>
-        /// Log levels for any category without its own entry, or null to leave those categories as configured in the game.
+        /// Log levels for any category without its own entry, and for the global logger without [Levels] Global,
+        /// or null to leave them as configured in the game.
         /// </summary>
         public LogLevel? DefaultLogLevel { get; }
 
@@ -66,6 +70,11 @@ namespace Strawhenge.Common.Logging.Files
         /// Log levels for messages that don't come through <see cref="ILogger"/> (direct Debug.Log calls), or null to leave them unchanged.
         /// </summary>
         public LogLevel? UncategorizedLogLevel { get; }
+
+        /// <summary>
+        /// Log levels for the global logger, or null to use <see cref="DefaultLogLevel"/>.
+        /// </summary>
+        public LogLevel? GlobalLogLevel { get; }
 
         public IReadOnlyDictionary<string, LogLevel> CategoryLogLevels => _categoryLogLevels;
 

@@ -17,6 +17,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
             Assert.False(result.Settings.Directory.HasSome());
             Assert.Equal(LogFileSettings.DefaultMaxFiles, result.Settings.MaxFiles);
             Assert.Null(result.Settings.DefaultLogLevel);
+            Assert.Null(result.Settings.GlobalLogLevel);
             Assert.Null(result.Settings.UncategorizedLogLevel);
             Assert.Empty(result.Settings.CategoryLogLevels);
         }
@@ -32,6 +33,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
                 "\n" +
                 "[Levels]\n" +
                 "Default = Warning, Error\n" +
+                "Global = Warning\n" +
                 "Uncategorized = Error\n" +
                 "\n" +
                 "; Per category\n" +
@@ -48,6 +50,7 @@ namespace Strawhenge.Common.Tests.Logging.Files
             Assert.Equal("C:\\Logs\\My Game", directory);
             Assert.Equal(3, settings.MaxFiles);
             Assert.Equal(LogLevel.Warning | LogLevel.Error, settings.DefaultLogLevel);
+            Assert.Equal(LogLevel.Warning, settings.GlobalLogLevel);
             Assert.Equal(LogLevel.Error, settings.UncategorizedLogLevel);
             Assert.Equal(3, settings.CategoryLogLevels.Count);
             Assert.Equal(LogLevel.All, settings.CategoryLogLevels["Player"]);

@@ -53,16 +53,19 @@ namespace Strawhenge.Common.Unity.Editor.Tests
             var text = File.ReadAllText(Path.Combine(_directory, LoggingSetup.ConfigFileName));
             StringAssert.Contains("Enabled = false", text);
             StringAssert.StartsWith("[Information] Wrote logging.ini template", _logger.Messages.Single());
-            StringAssert.Contains($"# {GlobalUnityLogger.Category} = All", text);
         }
 
         [Test]
-        public void Should_leave_out_excluded_categories()
+        public void Should_include_global_under_levels_when_global_is_excluded()
         {
-            WriteIfMissing(GlobalUnityLogger.Category);
+            WriteIfMissing("Global", "Uncategorized");
 
             var text = File.ReadAllText(Path.Combine(_directory, LoggingSetup.ConfigFileName));
-            StringAssert.DoesNotContain($"# {GlobalUnityLogger.Category} = All", text);
+            var levelsStart = text.IndexOf("\n[Levels]", StringComparison.Ordinal);
+            var categoriesStart = text.IndexOf("\n[Categories]", StringComparison.Ordinal);
+            var levels = text.Substring(levelsStart, categoriesStart - levelsStart);
+            StringAssert.Contains("# Global = Warning, Error", levels);
+            StringAssert.Contains("# Uncategorized = Warning, Error", levels);
         }
 
         [Test]
