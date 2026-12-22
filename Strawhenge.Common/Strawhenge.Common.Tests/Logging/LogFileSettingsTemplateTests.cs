@@ -55,7 +55,7 @@ namespace Strawhenge.Common.Tests.Logging
         [Fact]
         public void Should_apply_settings_when_their_lines_are_uncommented()
         {
-            var template = LogFileSettingsTemplate.Create(new string[0])
+            var template = LogFileSettingsTemplate.Create(Array.Empty<string>())
                 .Replace("# Directory = Logs", "Directory = Logs")
                 .Replace("# Default = Warning, Error", "Default = Warning, Error")
                 .Replace("# Global = Warning, Error", "Global = Warning, Error")
@@ -103,7 +103,7 @@ namespace Strawhenge.Common.Tests.Logging
         [Fact]
         public void Should_say_when_there_are_no_categories()
         {
-            var template = LogFileSettingsTemplate.Create(new string[0]);
+            var template = LogFileSettingsTemplate.Create(Array.Empty<string>());
 
             Assert.Contains("# No categories found.", template);
         }
