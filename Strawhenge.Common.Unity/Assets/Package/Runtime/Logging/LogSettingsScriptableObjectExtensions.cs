@@ -15,10 +15,15 @@ namespace Strawhenge.Common.Unity
             if (settings == null)
                 return () => UnityLogLevelOverrides.Current.GetDefaultLogLevel(LogLevel.All);
 
-            UnityLogLevelOverrides.ReportCategoryUsed(settings.Category, settings.LogLevel);
+            // Read the category here, not inside the returned function. Category is the asset's name, and
+            // Unity only allows reading names on the main thread, while the function runs on every log call,
+            // on whichever thread is logging. Reading it once also avoids allocating a new string per call.
+            var category = settings.Category;
+
+            UnityLogLevelOverrides.ReportCategoryUsed(category, settings.LogLevel);
 
             return () => UnityLogLevelOverrides.Current.GetCategoryLogLevel(
-                settings.Category,
+                category,
                 settings.LogLevel);
         }
     }
