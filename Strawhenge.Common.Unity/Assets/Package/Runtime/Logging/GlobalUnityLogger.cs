@@ -19,7 +19,7 @@ namespace Strawhenge.Common.Unity
         static Func<LogLevel> _getLogLevel = () => LogLevel.All;
         static int _categoryReported;
 
-        public static void Configure(Func<LogLevel> getLogLevel)
+        internal static void Configure(Func<LogLevel> getLogLevel)
         {
             if (getLogLevel == null)
             {
