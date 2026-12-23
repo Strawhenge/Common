@@ -164,8 +164,10 @@ namespace Strawhenge.Common.Unity.Logging
         static void StartLogFile()
         {
             var gameDirectory = Path.GetDirectoryName(Application.dataPath);
+            if (gameDirectory == null)
+                return;
+            
             var configPath = Path.Combine(gameDirectory, ConfigFileName);
-
             if (!File.Exists(configPath))
                 return;
 
@@ -251,8 +253,9 @@ namespace Strawhenge.Common.Unity.Logging
             else
             {
                 // Logged by Unity itself, without going through the log handler.
+                var logLevel = UnityLogFormat.ToLogLevel(logType);
                 if (logType != LogType.Exception &&
-                    !GetUncategorizedLogLevel().HasFlag(UnityLogFormat.ToLogLevel(logType)))
+                    (GetUncategorizedLogLevel() & logLevel) != logLevel)
                     return;
 
                 message = UnityLogFormat.GetPrefix(logType, Maybe.None<string>()) + condition;

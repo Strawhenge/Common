@@ -19,7 +19,7 @@ namespace Strawhenge.Common.Unity.Logging
             _context = context;
         }
 
-        public bool IsEnabled(LogLevel level) => LoggingSetup.UncategorizedLogLevel.HasFlag(level);
+        public bool IsEnabled(LogLevel level) => (LoggingSetup.UncategorizedLogLevel & level) == level;
 
         public void LogInformation(string message)
         {

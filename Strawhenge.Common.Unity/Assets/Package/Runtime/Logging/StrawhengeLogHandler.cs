@@ -45,9 +45,12 @@ namespace Strawhenge.Common.Unity.Logging
 
         public void LogFormat(LogType logType, Object context, string format, params object[] args)
         {
-            if (!CategorizedLog.IsActive &&
-                !_getUncategorizedLogLevel().HasFlag(UnityLogFormat.ToLogLevel(logType)))
-                return;
+            if (!CategorizedLog.IsActive)
+            {
+                var logLevel = UnityLogFormat.ToLogLevel(logType);
+                if ((_getUncategorizedLogLevel() & logLevel) != logLevel)
+                    return;
+            }
 
             var message = _addPrefixes
                 ? UnityLogFormat.GetPrefix(logType, DescribeContext(context)) + Format(format, args)

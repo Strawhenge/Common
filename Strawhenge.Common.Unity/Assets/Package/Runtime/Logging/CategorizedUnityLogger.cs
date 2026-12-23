@@ -14,14 +14,14 @@ namespace Strawhenge.Common.Unity.Logging
     {
         readonly Object _context;
         readonly Func<LogLevel> _getLogLevel;
-        
+
         public CategorizedUnityLogger(Object context, Func<LogLevel> getLogLevel)
         {
             _context = context;
             _getLogLevel = getLogLevel;
         }
 
-        public bool IsEnabled(LogLevel level) => _getLogLevel().HasFlag(level);
+        public bool IsEnabled(LogLevel level) => (_getLogLevel() & level) == level;
 
         public void LogInformation(string message)
         {
