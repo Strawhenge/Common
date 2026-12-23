@@ -49,5 +49,29 @@ namespace Strawhenge.Common.Unity.Tests
             Assert.AreEqual(4, list.Count);
             CollectionAssert.DoesNotContain(list, myCollider);
         }
+
+        [Test]
+        public void RemoveDestroyed_should_remove_consecutive_destroyed_GameObjects_from_list()
+        {
+            var first = new GameObject("First to keep");
+            var last = new GameObject("Last to keep");
+            var destroyed = new[]
+            {
+                new GameObject("Object to destroy 1"),
+                new GameObject("Object to destroy 2"),
+                new GameObject("Object to destroy 3")
+            };
+
+            var list = new List<GameObject> { first };
+            list.AddRange(destroyed);
+            list.Add(last);
+
+            foreach (var gameObject in destroyed)
+                Object.DestroyImmediate(gameObject);
+
+            list.RemoveDestroyed();
+
+            CollectionAssert.AreEqual(new[] { first, last }, list);
+        }
     }
 }
