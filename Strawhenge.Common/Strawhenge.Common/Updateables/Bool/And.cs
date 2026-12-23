@@ -20,13 +20,15 @@ namespace Strawhenge.Common.Updateables.Bool
         internal void Add(IEnumerable<Updateable<bool>> updateables)
         {
             foreach (var updateable in updateables)
-                Add(updateable);
+            {
+                _updateables.Add(updateable);
+                updateable.Changed += _ => Recalculate();
+            }
+
+            // Once all are added, so that Changed is raised at most once.
+            Recalculate();
         }
 
-        internal void Add(Updateable<bool> updateable)
-        {
-            _updateables.Add(updateable);
-            updateable.Changed += _ => Update(_updateables.All(x => x.Current));
-        }
+        void Recalculate() => Update(_updateables.All(x => x.Current));
     }
 }
