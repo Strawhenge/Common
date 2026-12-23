@@ -12,7 +12,7 @@ namespace Strawhenge.Common.Updateables.Bool
         }
 
         // Private secondary constructor with array, to avoid multiple enumerations.
-        Or(Updateable<bool>[] updateables) : base(updateables.All(x => x.Current))
+        Or(Updateable<bool>[] updateables) : base(updateables.Any(x => x.Current))
         {
             Add(updateables);
         }
